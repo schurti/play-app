@@ -62,7 +62,11 @@ export default function BottomNav() {
       longFired.current = false
       return
     }
-    openGame(pick(visible.length ? visible : GAMES).id)
+    const list = visible.length ? visible : GAMES
+    openGame(
+      pick(list).id,
+      list.map((g) => g.id),
+    )
   }
 
   const tab = (t: (typeof TABS)[number]) => {

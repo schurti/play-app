@@ -56,7 +56,7 @@ function Grouped({ games }: { games: readonly Game[] }) {
           <Link to={'/k/' + id}>{CATEGORIES[id].name}</Link>
           <small>{total}</small>
         </h2>
-        <GameGrid games={list} empty={null} paged={false} />
+        <GameGrid games={list} empty={null} paged={false} browse={games} />
       </section>
     )
   })

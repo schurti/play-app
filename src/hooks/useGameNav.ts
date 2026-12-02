@@ -1,23 +1,37 @@
 import { useCallback } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
+/** Was ein in der App geöffnetes Spiel im Verlaufseintrag mitträgt. */
+export interface GameNavState {
+  fromApp?: boolean
+  /** IDs, durch die der Dialog blättert (die Liste, aus der geöffnet wurde). */
+  list?: readonly string[]
+  /** Durch Blättern erreicht, nicht direkt geöffnet. */
+  stepped?: boolean
+}
+
+export function gameNavState(state: unknown): GameNavState {
+  return state && typeof state === 'object' ? (state as GameNavState) : {}
+}
+
 /** Ein offenes Spiel ist der Such-Parameter `?spiel=<id>` auf jeder Route. */
 export function useGameNav(): {
-  openGame(id: string): void
+  /** `list`: in dieser Reihenfolge blättert der Dialog (sonst die Liste der Seite). */
+  openGame(id: string, list?: readonly string[]): void
   closeGame(): void
 } {
   const navigate = useNavigate()
   const location = useLocation()
-  const fromApp = Boolean(
-    (location.state as { fromApp?: boolean } | null)?.fromApp,
-  )
+  const fromApp = Boolean(gameNavState(location.state).fromApp)
 
   // Andere Parameter (Suche, Filter) bleiben erhalten.
   const openGame = useCallback(
-    (id: string) => {
+    (id: string, list?: readonly string[]) => {
       const params = new URLSearchParams(location.search)
       params.set('spiel', id)
-      navigate({ search: '?' + params }, { state: { fromApp: true } })
+      const state: GameNavState = { fromApp: true }
+      if (list) state.list = [...list]
+      navigate({ search: '?' + params }, { state })
     },
     [navigate, location.search],
   )

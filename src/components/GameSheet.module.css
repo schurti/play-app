@@ -23,6 +23,10 @@
   animation: up 0.22s ease-out;
   overscroll-behavior: none;
 }
+/* Bekommt beim Öffnen den Fokus (für Screenreader), ohne Rahmen */
+.sheet:focus {
+  outline: none;
+}
 @keyframes up {
   from {
     transform: translateY(40px);

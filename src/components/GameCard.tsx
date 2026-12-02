@@ -6,7 +6,14 @@ import Art from './Art'
 import styles from './GameCard.module.css'
 import Scene from './Scene'
 
-export default function GameCard({ game }: { game: Game }) {
+export default function GameCard({
+  game,
+  list,
+}: {
+  game: Game
+  /** IDs, durch die der geöffnete Dialog blättert */
+  list?: readonly string[]
+}) {
   const { openGame } = useGameNav()
   const fav = useProgress((s) => s.fav[game.id])
   const items = game.items.slice(0, 2).join(', ')
@@ -15,7 +22,7 @@ export default function GameCard({ game }: { game: Game }) {
     <button
       className={styles.card}
       style={catVars(game.category)}
-      onClick={() => openGame(game.id)}
+      onClick={() => openGame(game.id, list)}
     >
       <span className={styles.art}>
         <Scene category={game.category} className={styles.scene} />

@@ -16,6 +16,8 @@ export const GAMES: readonly Game[] = Object.values(modules)
       a.order - b.order,
   )
 
+const BY_ID = new Map(GAMES.map((g) => [g.id, g]))
+
 export function getGame(id: string): Game | undefined {
-  return GAMES.find((g) => g.id === id)
+  return BY_ID.get(id)
 }

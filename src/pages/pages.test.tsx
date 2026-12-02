@@ -131,7 +131,10 @@ describe('Kategorie-Seite', () => {
     const router = renderAt('/k/lernen')
     await userEvent.click(screen.getByRole('button', { name: /Farben-Jagd/ }))
     expect(router.state.location.search).toBe('?spiel=farben')
-    expect(router.state.location.state).toEqual({ fromApp: true })
+    expect(router.state.location.state).toEqual({
+      fromApp: true,
+      list: GAMES.filter((g) => g.category === 'lernen').map((g) => g.id),
+    })
   })
 })
 
@@ -366,6 +369,9 @@ describe('Wunsch: Was spielen wir?', () => {
     await userEvent.click(screen.getByRole('button', { name: '▶ Los geht’s' }))
     const id = params(router).get('spiel')!
     expect(pool.map((g) => g.id)).toContain(id)
+    // Blättern bleibt bei den passenden Spielen
+    for (let i = 0; i < 3; i++) await userEvent.keyboard('{ArrowRight}')
+    expect(pool.map((g) => g.id)).toContain(params(router).get('spiel'))
   })
 })
 
@@ -390,6 +396,38 @@ describe('Favoriten-Seite', () => {
       screen.getByRole('heading', { name: '🕘 Zuletzt angesehen' }),
     ).toBeVisible()
     expect(screen.getByRole('button', { name: /Farben-Jagd/ })).toBeVisible()
+  })
+
+  it('blättert in „Zuletzt angesehen“ durch diese Liste', async () => {
+    // farben ist kein Favorit, kim schon
+    useProgress.getState().toggleFav('kim')
+    useProgress.getState().addRecent('ballonhoch')
+    useProgress.getState().addRecent('farben')
+    const router = renderAt('/favoriten')
+    const section = screen.getByRole('heading', {
+      name: '🕘 Zuletzt angesehen',
+    }).nextElementSibling as HTMLElement
+    await userEvent.click(
+      within(section).getByRole('button', { name: /Farben-Jagd/ }),
+    )
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Nächstes Spiel' }),
+    )
+    expect(params(router).get('spiel')).toBe('ballonhoch')
+  })
+
+  it('behält die Pfeile, wenn man den Favoriten im Dialog entfernt', async () => {
+    useProgress.getState().toggleFav('kim')
+    useProgress.getState().toggleFav('farben')
+    const router = renderAt('/favoriten')
+    await userEvent.click(screen.getByRole('button', { name: /Farben-Jagd/ }))
+    const dialog = within(screen.getByRole('dialog'))
+    await userEvent.click(dialog.getByRole('button', { name: 'Favorit' }))
+    await userEvent.click(
+      dialog.getByRole('button', { name: 'Nächstes Spiel' }),
+    )
+    // Bei zwei Favoriten ist das nächste Spiel immer das andere
+    expect(params(router).get('spiel')).toBe('kim')
   })
 })
 

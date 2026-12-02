@@ -1,4 +1,11 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../router'
@@ -7,6 +14,7 @@ import { useProgress } from '../store/progress'
 import { GAMES, getGame } from '../games'
 import { EMPTY_FILTERS, searchGames } from '../lib/filter'
 import { swipe } from '../test/touch'
+import { RECENT_DWELL_MS } from './GameSheet'
 
 vi.mock('../lib/audio', async (orig) => ({
   ...(await orig<typeof import('../lib/audio')>()),
@@ -54,6 +62,41 @@ describe('GameSheet', () => {
   it('merkt sich das Spiel unter „zuletzt angesehen“', () => {
     renderAt('/?spiel=farben')
     expect(useProgress.getState().recent[0]).toBe('farben')
+  })
+
+  it('merkt sich durchgeblätterte Spiele erst nach kurzem Verweilen', () => {
+    vi.useFakeTimers()
+    renderAt('/?spiel=' + GAMES[0].id)
+    fireEvent.keyDown(document, { key: 'ArrowRight' })
+    expect(useProgress.getState().recent).toEqual([GAMES[0].id])
+    fireEvent.keyDown(document, { key: 'ArrowRight' })
+    act(() => vi.advanceTimersByTime(RECENT_DWELL_MS))
+    expect(useProgress.getState().recent).toEqual([GAMES[2].id, GAMES[0].id])
+  })
+
+  it('setzt den Fokus in den Dialog und sperrt den Hintergrund', async () => {
+    renderAt('/k/lernen')
+    const card = screen.getByRole('button', { name: /Farben-Jagd/ })
+    await userEvent.click(card)
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toHaveFocus()
+    expect(document.querySelector('main')).toHaveAttribute('inert')
+    expect(document.querySelector('nav')).toHaveAttribute('inert')
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(document.querySelector('main')).not.toHaveAttribute('inert')
+    expect(document.querySelector('nav')).not.toHaveAttribute('inert')
+    expect(screen.getByRole('button', { name: /Farben-Jagd/ })).toHaveFocus()
+  })
+
+  it('blättert nicht bei Alt+Pfeil oder in Eingabefeldern', () => {
+    const router = renderAt('/?spiel=' + GAMES[0].id)
+    fireEvent.keyDown(document, { key: 'ArrowRight', altKey: true })
+    const input = document.createElement('input')
+    document.body.append(input)
+    fireEvent.keyDown(input, { key: 'ArrowRight' })
+    input.remove()
+    expect(router.state.location.search).toBe('?spiel=' + GAMES[0].id)
   })
 
   it('rendert bei unbekannter ID nichts', () => {

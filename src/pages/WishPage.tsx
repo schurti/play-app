@@ -146,7 +146,15 @@ export default function WishPage() {
           <div className={styles.card}>
             <GameCard game={game} />
           </div>
-          <button className={styles.play} onClick={() => openGame(game.id)}>
+          <button
+            className={styles.play}
+            onClick={() =>
+              openGame(
+                game.id,
+                pool.map((g) => g.id),
+              )
+            }
+          >
             ▶ Los geht’s
           </button>
         </div>

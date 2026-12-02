@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { CATEGORIES, catVars } from '../games/categories'
 import { getGame } from '../games'
 import { ageLabel, type Game } from '../games/types'
-import { useGameNav } from '../hooks/useGameNav'
+import { gameNavState, useGameNav } from '../hooks/useGameNav'
 import { useTimers } from '../hooks/useTimers'
 import { useTouchGestures } from '../hooks/useTouchGestures'
 import { useVisibleGames } from '../hooks/useVisibleGames'
@@ -24,6 +24,8 @@ const PULL_SHARE = 0.35
 const FLICK_MIN = 100
 /** … wenn er mindestens so schnell ist (px/ms). */
 const FLICK_SPEED = 0.9
+/** Durchgeblätterte Spiele zählen erst nach dieser Zeit als angesehen (ms). */
+export const RECENT_DWELL_MS = 3000
 
 /** Abdunkelung hinter dem Dialog (1 = voll, 0 = weg). */
 const backdrop = (strength: number) =>
@@ -33,9 +35,19 @@ interface BodyProps {
   game: Game
   /** Zum vorherigen / nächsten Spiel der aktuellen Liste (Wischen, Pfeiltasten). */
   onStep?: (delta: 1 | -1) => void
+  /** Durch Blättern erreicht statt direkt geöffnet. */
+  stepped?: boolean
 }
 
-function SheetBody({ game, onStep }: BodyProps) {
+/** Pfeiltasten in Eingabefeldern gehören dem Feld, nicht dem Blättern. */
+function isTextField(t: EventTarget | null): boolean {
+  return (
+    t instanceof HTMLElement &&
+    (t.isContentEditable || Boolean(t.closest('input, textarea, select')))
+  )
+}
+
+function SheetBody({ game, onStep, stepped = false }: BodyProps) {
   const { closeGame: navigateClose } = useGameNav()
   const timers = useTimers()
   const sheetRef = useRef<HTMLDivElement>(null)
@@ -112,9 +124,34 @@ function SheetBody({ game, onStep }: BodyProps) {
     return () => document.body.classList.remove('lock')
   }, [])
 
+  // Fokus in den Dialog, Seite und Menü dahinter unerreichbar (Tab, Screenreader).
+  // Beim Schliessen zurück zum Element, das den Dialog geöffnet hat.
+  useLayoutEffect(() => {
+    const bg = bgRef.current
+    const active = document.activeElement
+    const opener =
+      active instanceof HTMLElement && active !== document.body ? active : null
+    const behind = Array.from(bg?.parentElement?.children ?? []).filter(
+      (el) => el !== bg && el.matches('main, nav'),
+    )
+    for (const el of behind) el.setAttribute('inert', '')
+    sheetRef.current?.focus({ preventScroll: true })
+    return () => {
+      for (const el of behind) el.removeAttribute('inert')
+      if (opener?.isConnected) opener.focus({ preventScroll: true })
+    }
+  }, [])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeGame()
+      if (e.defaultPrevented) return
+      if (e.key === 'Escape') {
+        closeGame()
+        return
+      }
+      // Alt+Pfeil ist „Zurück“ im Browser
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      if (isTextField(e.target)) return
       if (e.key === 'ArrowRight') onStep?.(1)
       if (e.key === 'ArrowLeft') onStep?.(-1)
     }
@@ -124,10 +161,17 @@ function SheetBody({ game, onStep }: BodyProps) {
 
   useEffect(() => stopSpeech, [])
 
-  // Für „Zuletzt angesehen“ merken
+  // Für „Zuletzt angesehen“ merken. Beim Blättern nur, wenn man kurz
+  // verweilt, sonst verdrängt schnelles Durchwischen die gespielten Spiele.
   useEffect(() => {
-    useProgress.getState().addRecent(game.id)
-  }, [game.id])
+    const add = () => useProgress.getState().addRecent(game.id)
+    if (!stepped) {
+      add()
+      return
+    }
+    const id = timers.later(add, RECENT_DWELL_MS)
+    return () => timers.clear(id)
+  }, [game.id, stepped, timers])
 
   const onFav = () => {
     const now = useProgress.getState().toggleFav(game.id)
@@ -147,6 +191,7 @@ function SheetBody({ game, onStep }: BodyProps) {
         className={styles.sheet}
         role="dialog"
         aria-modal="true"
+        tabIndex={-1}
         aria-labelledby="sheet-title"
         style={catVars(game.category)}
       >
@@ -265,8 +310,15 @@ export default function GameSheet() {
   const game = id ? getGame(id) : undefined
   const navigate = useNavigate()
   const location = useLocation()
-  // Blätter-Reihenfolge: die Liste der aktuellen Seite
-  const list = useVisibleGames()
+  const navState = useMemo(() => gameNavState(location.state), [location.state])
+  // Blätter-Reihenfolge: die Liste, aus der das Spiel geöffnet wurde,
+  // sonst die Liste der aktuellen Seite (z. B. nach einem Deep-Link).
+  const visible = useVisibleGames()
+  const fromList = navState.list
+  const list = useMemo(() => {
+    if (!game || !fromList?.includes(game.id)) return visible
+    return fromList.map(getGame).filter((g): g is Game => !!g)
+  }, [fromList, game, visible])
   const index = game ? list.findIndex((g) => g.id === game.id) : -1
   const step = useCallback(
     (delta: 1 | -1) => {
@@ -276,10 +328,10 @@ export default function GameSheet() {
       params.set('spiel', next.id)
       navigate(
         { search: '?' + params },
-        { replace: true, state: location.state },
+        { replace: true, state: { ...navState, stepped: true } },
       )
     },
-    [index, list, navigate, location.state, location.search],
+    [index, list, navigate, navState, location.search],
   )
 
   useEffect(() => {
@@ -300,6 +352,7 @@ export default function GameSheet() {
       key={game.id}
       game={game}
       onStep={index >= 0 && list.length > 1 ? step : undefined}
+      stepped={Boolean(navState.stepped)}
     />
   ) : null
 }
