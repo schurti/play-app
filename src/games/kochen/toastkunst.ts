@@ -17,4 +17,5 @@ export default defineGame({
     'Mit Butter oder Konfitüre essen!',
   ],
   learn: 'Malen und Essen verbinden.',
+  adultNote: 'Den Toaster bedient ein Erwachsener.',
 })

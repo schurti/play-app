@@ -17,4 +17,5 @@ export default defineGame({
     'Mit Ei bestreichen und goldbraun backen.',
   ],
   learn: 'Kneten, Flechten und eine Schweizer Tradition.',
+  adultNote: 'Den Backofen bedient ein Erwachsener.',
 })

@@ -19,6 +19,40 @@ const SIZES = [
   ['dick', 22],
 ] as const
 
+/** Angezeigte Grösse (CSS-Pixel), mit der die Zeichenfläche zuletzt eingerichtet wurde. */
+const shown = new WeakMap<HTMLCanvasElement, { w: number; h: number }>()
+
+/**
+ * Richtet die Zeichenfläche auf ihre angezeigte Grösse und die Pixeldichte
+ * ein. Mit `keep` bleibt die bisherige Zeichnung unverzerrt oben links
+ * stehen; ohne Grössenänderung passiert dann nichts.
+ */
+function fitCanvas(cv: HTMLCanvasElement, keep: boolean) {
+  const c = cv.getContext('2d')
+  if (!c) return
+  const r = cv.getBoundingClientRect()
+  const old = shown.get(cv)
+  if (keep && old && old.w === r.width && old.h === r.height) return
+  let snap: HTMLCanvasElement | null = null
+  if (keep && old && cv.width && cv.height) {
+    snap = document.createElement('canvas')
+    snap.width = cv.width
+    snap.height = cv.height
+    snap.getContext('2d')?.drawImage(cv, 0, 0)
+  }
+  const dpr = window.devicePixelRatio || 1
+  cv.width = r.width * dpr
+  cv.height = r.height * dpr
+  c.setTransform(1, 0, 0, 1, 0, 0)
+  c.scale(dpr, dpr)
+  c.fillStyle = '#fff'
+  c.fillRect(0, 0, r.width, r.height)
+  if (snap && old) c.drawImage(snap, 0, 0, old.w, old.h)
+  c.lineCap = 'round'
+  c.lineJoin = 'round'
+  shown.set(cv, { w: r.width, h: r.height })
+}
+
 export default function DrawTool() {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [col, setCol] = useState(COLORS[1])
@@ -27,23 +61,20 @@ export default function DrawTool() {
 
   const ctx = () => canvas.current?.getContext('2d') ?? null
 
-  const fit = () => {
-    const cv = canvas.current
-    const c = ctx()
-    if (!cv || !c) return
-    const dpr = window.devicePixelRatio || 1
-    const r = cv.getBoundingClientRect()
-    cv.width = r.width * dpr
-    cv.height = r.height * dpr
-    c.setTransform(1, 0, 0, 1, 0, 0)
-    c.scale(dpr, dpr)
-    c.fillStyle = '#fff'
-    c.fillRect(0, 0, r.width, r.height)
-    c.lineCap = 'round'
-    c.lineJoin = 'round'
+  const clear = () => {
+    if (canvas.current) fitCanvas(canvas.current, false)
   }
 
-  useEffect(fit, [])
+  // Grösse folgt der Anzeige (z. B. Handy drehen), die Zeichnung bleibt.
+  useEffect(() => {
+    const cv = canvas.current
+    if (!cv) return
+    fitCanvas(cv, false)
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => fitCanvas(cv, true))
+    ro.observe(cv)
+    return () => ro.disconnect()
+  }, [])
 
   const pos = (e: PointerEvent<HTMLCanvasElement>): [number, number] => {
     const r = e.currentTarget.getBoundingClientRect()
@@ -111,7 +142,7 @@ export default function DrawTool() {
             {label}
           </button>
         ))}
-        <button className={`${t.btn} ${t.sm}`} onClick={fit}>
+        <button className={`${t.btn} ${t.sm}`} onClick={clear}>
           🗑️ Neu
         </button>
       </div>

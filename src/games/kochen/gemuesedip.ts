@@ -17,4 +17,6 @@ export default defineGame({
     'Tunken und knabbern!',
   ],
   learn: 'Gemüse kreativ und gesund zubereiten.',
+  adultNote:
+    'Das Schneiden übernimmt ein Erwachsener oder das Kind nimmt ein Kindermesser.',
 })

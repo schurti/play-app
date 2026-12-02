@@ -18,4 +18,5 @@ export default defineGame({
     'Warm oder kalt zu Pfannkuchen, Joghurt oder Älplermagronen.',
   ],
   learn: 'Saisonale Früchte verarbeiten und Kochen erleben.',
+  adultNote: 'Schneiden, Herd und Stabmixer übernehmen die Erwachsenen.',
 })

@@ -17,4 +17,5 @@ export default defineGame({
     'Kühl stellen – fertig ist ein knuspriges Dessert.',
   ],
   learn: 'Einfaches Dessert selbst herstellen.',
+  adultNote: 'Das Wasserbad bedient ein Erwachsener.',
 })

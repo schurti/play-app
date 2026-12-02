@@ -17,4 +17,6 @@ export default defineGame({
     'In Salzwasser ein paar Minuten kochen. Selbstgemacht schmeckt besser!',
   ],
   learn: 'Kneten, Auswallen und sehen, woraus Nudeln bestehen.',
+  adultNote:
+    'Das Messer und das kochende Salzwasser bleiben bei den Erwachsenen.',
 })

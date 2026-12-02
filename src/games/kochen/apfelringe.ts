@@ -18,4 +18,5 @@ export default defineGame({
     'Hängt sie über die Heizung oder trocknet sie im Ofen bei niedriger Temperatur. Wie verändern sie sich?',
   ],
   learn: 'Haltbarmachen von Früchten verstehen.',
+  adultNote: 'Ausstechen, Schneiden und den Ofen übernimmt ein Erwachsener.',
 })

@@ -17,4 +17,5 @@ export default defineGame({
     'Auf Backpapier legen und im Tiefkühler fest werden lassen.',
   ],
   learn: 'Verzieren, Geduld und einfaches Dessert machen.',
+  adultNote: 'Schneiden und Wasserbad übernimmt ein Erwachsener.',
 })

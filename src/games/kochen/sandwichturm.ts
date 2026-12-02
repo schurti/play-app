@@ -17,4 +17,6 @@ export default defineGame({
     'Wer schafft den höchsten Turm, der nicht umfällt?',
   ],
   learn: 'Bauen, Balance – und ein feines Zvieri.',
+  adultNote:
+    'Das Schneiden übernimmt ein Erwachsener. Zahnstocher vor dem Essen herausziehen.',
 })

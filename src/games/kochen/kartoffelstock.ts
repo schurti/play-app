@@ -17,4 +17,5 @@ export default defineGame({
     'Formt mit dem Löffel eine Mulde für die Sauce – einen See im Kartoffelberg.',
   ],
   learn: 'Kraft einsetzen und sehen, wie Kartoffeln sich verändern.',
+  adultNote: 'Kochen und Abgiessen übernehmen die Erwachsenen.',
 })

@@ -17,4 +17,5 @@ export default defineGame({
     'Dazu gibt es Apfelmus – wer hat es selbst gekocht?',
   ],
   learn: 'Ein Alpengericht kennenlernen und mithelfen.',
+  adultNote: 'Kochen und Abgiessen übernehmen die Erwachsenen.',
 })

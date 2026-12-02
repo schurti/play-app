@@ -17,4 +17,6 @@ export default defineGame({
     'Am Morgen ist die Milch fest geworden! Mit Früchten oder Honig geniessen.',
   ],
   learn: 'Gute Bakterien bei der Arbeit erleben.',
+  adultNote:
+    'Die Milch erwärmt ein Erwachsener und prüft die Temperatur, bevor das Kind rührt.',
 })

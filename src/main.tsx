@@ -8,6 +8,7 @@ import '@fontsource/nunito/latin-900.css'
 import './styles/tokens.css'
 import './styles/global.css'
 import App from './App'
+import { createUpdateGate } from './lib/updates'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -15,5 +16,11 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 )
 
-// Neue Version sofort aktivieren und die Seite neu laden, damit alte Chunk-Hashes nie auf 404 laufen.
-registerSW({ immediate: true })
+// Neue Versionen erst übernehmen, wenn die App im Hintergrund ist. Bis dahin
+// liefert der alte Service Worker weiter die alten Dateien aus.
+const gate = createUpdateGate(() => updateSW())
+const updateSW = registerSW({
+  immediate: true,
+  onNeedRefresh: gate.onNeedRefresh,
+  onRegisteredSW: (_url, r) => gate.onRegistered(r),
+})

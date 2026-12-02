@@ -17,4 +17,5 @@ export default defineGame({
     'Im Ofen knusprig backen. Welche Farbe schmeckt am besten?',
   ],
   learn: 'Gemüse auf neue Art entdecken.',
+  adultNote: 'Gemüsehobel und Backofen bedient ein Erwachsener.',
 })

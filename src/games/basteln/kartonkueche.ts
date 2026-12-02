@@ -17,4 +17,5 @@ export default defineGame({
     'Kocht danach Fantasie-Menüs mit leeren Verpackungen.',
   ],
   learn: 'Gestalten und anschliessend Rollenspiel.',
+  adultNote: 'Die Ofentür schneidet ein Erwachsener mit dem Cutter aus.',
 })

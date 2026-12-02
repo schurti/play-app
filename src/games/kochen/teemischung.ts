@@ -17,4 +17,6 @@ export default defineGame({
     'Brüht eine Tasse auf. Wer errät die Zutaten?',
   ],
   learn: 'Riechen, schmecken und Kräuter kennenlernen.',
+  adultNote:
+    'Das heisse Wasser giesst ein Erwachsener auf. Vor dem Trinken abkühlen lassen.',
 })

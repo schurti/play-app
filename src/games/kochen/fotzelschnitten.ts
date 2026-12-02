@@ -17,4 +17,5 @@ export default defineGame({
     'Mit Zimtzucker bestreuen oder mit Apfelmus essen.',
   ],
   learn: 'Aus altem Brot etwas Feines machen – Resten verwerten.',
+  adultNote: 'Die heisse Pfanne bleibt bei den Erwachsenen.',
 })

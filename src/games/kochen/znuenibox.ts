@@ -17,4 +17,5 @@ export default defineGame({
     'Am nächsten Tag: Hat das selbst gepackte Znüni besser geschmeckt?',
   ],
   learn: 'Gesunde Auswahl treffen und selbständig werden.',
+  adultNote: 'Nur mit einem stumpfen Messer oder Kindermesser.',
 })

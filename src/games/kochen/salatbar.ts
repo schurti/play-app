@@ -17,4 +17,5 @@ export default defineGame({
     'Jeder stellt seinen Lieblingssalat zusammen.',
   ],
   learn: 'Gemüse kennen und selbstständig schöpfen.',
+  adultNote: 'Nur mit einem stumpfen Messer oder Kindermesser.',
 })

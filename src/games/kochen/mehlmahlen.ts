@@ -17,4 +17,5 @@ export default defineGame({
     'Backt aus dem eigenen Mehl ein kleines Fladenbrot.',
   ],
   learn: 'Herkunft unseres Brotes verstehen.',
+  adultNote: 'Eine elektrische Kaffeemühle bedient nur ein Erwachsener.',
 })

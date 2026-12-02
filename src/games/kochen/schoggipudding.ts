@@ -17,4 +17,5 @@ export default defineGame({
     'Rühren, bis es dick wird. In Schälchen füllen, abkühlen lassen – und warten ist das Schwierigste!',
   ],
   learn: 'Flüssig wird fest: Kochen mit Stärke.',
+  adultNote: 'Der Topf mit der heissen Milch bleibt bei den Erwachsenen.',
 })

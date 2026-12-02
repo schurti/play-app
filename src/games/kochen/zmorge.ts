@@ -17,4 +17,5 @@ export default defineGame({
     'Dann weckt es die Familie: „Das Zmorge ist bereit!“',
   ],
   learn: 'Planen, Verantwortung und anderen eine Freude machen.',
+  adultNote: 'Nur mit einem stumpfen Messer oder Kindermesser.',
 })

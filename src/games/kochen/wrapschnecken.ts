@@ -17,4 +17,5 @@ export default defineGame({
     'In Scheiben schneiden: Fertig sind die Schnecken – wie Sushi!',
   ],
   learn: 'Belegen, Rollen und Schneiden.',
+  adultNote: 'Das Schneiden in Scheiben übernimmt ein Erwachsener.',
 })

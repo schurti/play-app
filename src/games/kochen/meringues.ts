@@ -17,4 +17,5 @@ export default defineGame({
     'Spritzt kleine Häufchen auf Backpapier und lasst sie bei niedriger Temperatur lange trocknen. Mit Rahm servieren.',
   ],
   learn: 'Wie Eiweiss sich verwandelt und Geduld beim Backen.',
+  adultNote: 'Mixer und Backofen bedient ein Erwachsener.',
 })

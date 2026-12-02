@@ -18,4 +18,6 @@ export default defineGame({
     'Jeder spiesst ein Stück auf eine Gabel und taucht es ein. Wer sein Stück verliert, muss einen Witz erzählen!',
   ],
   learn: 'Gemeinsames Essen und Früchte schneiden.',
+  adultNote:
+    'Schneiden und Schmelzen übernimmt ein Erwachsener. Die Schokolade vor dem Eintauchen etwas abkühlen lassen.',
 })

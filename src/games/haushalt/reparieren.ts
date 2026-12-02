@@ -17,4 +17,6 @@ export default defineGame({
     'Das Kind ist der Chef-Mechaniker und erklärt, was es gemacht hat.',
   ],
   learn: 'Werkzeuge kennen und Sachen wertschätzen.',
+  adultNote:
+    'Nadel und Schraubenzieher nur gemeinsam benutzen und danach wegräumen.',
 })
