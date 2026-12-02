@@ -18,4 +18,5 @@ export default defineGame({
   ],
   learn: 'Genau hinschauen und Farben benennen.',
   variants: 'Schwieriger: statt der Farbe den Anfangsbuchstaben sagen.',
+  tool: 'color',
 })

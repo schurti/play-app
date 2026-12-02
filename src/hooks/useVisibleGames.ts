@@ -15,9 +15,13 @@ export function useVisibleGames(): readonly Game[] {
   const fav = useProgress((s) => s.fav)
   return useMemo(() => {
     const cat = matchPath('/k/:cat', pathname)?.params.cat
-    if (isCategoryId(cat)) return GAMES.filter((g) => g.category === cat)
-    if (pathname === '/suche')
-      return searchGames(GAMES, parseFilters(new URLSearchParams(search)))
+    const filters = () => parseFilters(new URLSearchParams(search))
+    if (isCategoryId(cat))
+      return searchGames(
+        GAMES.filter((g) => g.category === cat),
+        filters(),
+      )
+    if (pathname === '/suche') return searchGames(GAMES, filters())
     if (pathname === '/favoriten') return GAMES.filter((g) => fav[g.id])
     return GAMES
   }, [pathname, search, fav])

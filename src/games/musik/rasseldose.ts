@@ -18,4 +18,5 @@ export default defineGame({
   ],
   learn: 'Laut und leise, Rhythmus spüren.',
   adultNote: 'Deckel gut zukleben.',
+  tool: 'rhythm',
 })

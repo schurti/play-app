@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Mehl', 'Ei', 'Rahm'],
   tags: ['gruppe'],
   seasons: ['winter'],
+  occasions: ['samichlaus'],
   order: 190,
   steps: [
     'Macht einen Zopfteig oder kauft ihn fertig.',

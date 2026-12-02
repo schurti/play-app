@@ -17,4 +17,5 @@ export default defineGame({
     'Neue Runde mit anderen Lauten.',
   ],
   learn: 'Den Anfangslaut von Wörtern hören.',
+  tool: 'letter',
 })

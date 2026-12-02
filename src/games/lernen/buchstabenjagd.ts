@@ -17,4 +17,5 @@ export default defineGame({
     'Zählt am Ende: Wer hat die meisten gefunden?',
   ],
   learn: 'Buchstaben erkennen und genau hinschauen.',
+  tool: 'letter',
 })

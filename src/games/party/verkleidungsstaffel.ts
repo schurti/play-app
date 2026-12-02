@@ -9,6 +9,7 @@ export default defineGame({
   minutes: 15,
   items: ['Kleider'],
   tags: ['gruppe'],
+  occasions: ['fasnacht'],
   order: 240,
   steps: [
     'Stellt für jedes Team einen Koffer oder Sack mit grossen Kleidern bereit: Hut, Jacke, Handschuhe, Stiefel.',

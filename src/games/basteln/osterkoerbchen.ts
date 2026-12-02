@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Eierkarton', 'Papier', 'Farbe', 'Leim'],
   tags: ['allein'],
   seasons: ['fruehling'],
+  occasions: ['ostern'],
   order: 510,
   steps: [
     'Schneidet aus einem Eierkarton vier Mulden heraus.',

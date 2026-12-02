@@ -18,4 +18,5 @@ export default defineGame({
   ],
   learn: 'Wut ausatmen und sich beruhigen.',
   adultNote: 'Geplatzte Ballonstücke sofort wegräumen.',
+  tool: 'breath',
 })

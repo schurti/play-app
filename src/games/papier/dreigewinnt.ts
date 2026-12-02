@@ -19,4 +19,5 @@ export default defineGame({
   learn: 'Strategie, Vorausdenken und verlieren lernen.',
   variants:
     'Lustiger: Statt Kreuz und Kreis malt jeder ein eigenes Zeichen, z. B. Sonne und Mond.',
+  tool: 'draw',
 })

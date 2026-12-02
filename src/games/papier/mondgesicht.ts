@@ -17,4 +17,5 @@ export default defineGame({
     'Wer zeichnet beim Vers mit geschlossenen Augen?',
   ],
   learn: 'Formen zeichnen mit Sprechversen.',
+  tool: 'draw',
 })

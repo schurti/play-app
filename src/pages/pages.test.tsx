@@ -31,6 +31,27 @@ beforeEach(() => {
 })
 
 describe('Entdecken', () => {
+  afterEach(() => vi.useRealTimers())
+
+  it('zeigt zur Samichlaus-Zeit die passenden Spiele', () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 2, 9))
+    renderAt('/')
+    const section = screen.getByRole('region', {
+      name: /Bald kommt der Samichlaus/,
+    })
+    expect(
+      within(section).getByRole('button', { name: /Samichlaus-Besuch/ }),
+    ).toBeInTheDocument()
+  })
+
+  it('zeigt ausserhalb von Anlässen keinen Anlass-Abschnitt', () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 5, 15, 9))
+    renderAt('/')
+    expect(screen.queryByRole('region', { name: /Samichlaus/ })).toBeNull()
+  })
+
   it('zeigt keinen sichtbaren Titel, nur einen für Screenreader', () => {
     renderAt('/')
     expect(
@@ -125,6 +146,56 @@ describe('Kategorie-Seite', () => {
     expect(
       screen.getByRole('link', { name: 'Zurück zu Entdecken' }),
     ).toHaveAttribute('href', '/')
+  })
+
+  it('filtert die Spiele der Kategorie und zeigt die Anzahl', async () => {
+    const router = renderAt('/k/musik')
+    const all = GAMES.filter((g) => g.category === 'musik')
+    const quiet = all.filter((g) =>
+      matchGame(g, { ...EMPTY_FILTERS, mood: 'ruhig' }),
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Ruhig' }))
+    expect(params(router).get('stimmung')).toBe('ruhig')
+    expect(
+      screen.getByText(`${quiet.length} von ${all.length} Spielen`),
+    ).toBeInTheDocument()
+    const grid = screen.getByTestId('spiele-liste')
+    for (const g of all.filter((x) => !quiet.includes(x)))
+      expect(
+        within(grid).queryByRole('button', { name: new RegExp(g.title) }),
+      ).toBeNull()
+  })
+
+  it('behält die Filter beim Wechsel der Kategorie', async () => {
+    const router = renderAt('/k/musik?stimmung=ruhig')
+    await userEvent.click(screen.getByRole('link', { name: 'Malen' }))
+    expect(router.state.location.pathname).toBe('/k/malen')
+    expect(params(router).get('stimmung')).toBe('ruhig')
+    swipe(screen.getByTestId('spiele-liste'), 300, 400, 80, 410)
+    expect(params(router).get('stimmung')).toBe('ruhig')
+  })
+
+  it('bietet bei leerem Ergebnis das Zurücksetzen an', async () => {
+    const router = renderAt('/k/ruhe?stimmung=wild')
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Filter zurücksetzen' }),
+    )
+    expect(params(router).get('stimmung')).toBeNull()
+    expect(screen.getByText('55 Spiele')).toBeInTheDocument()
+  })
+
+  it('blättert im Dialog nur durch die gefilterten Spiele', async () => {
+    const router = renderAt('/k/musik?stimmung=ruhig')
+    const quiet = GAMES.filter(
+      (g) =>
+        g.category === 'musik' &&
+        matchGame(g, { ...EMPTY_FILTERS, mood: 'ruhig' }),
+    )
+    await userEvent.click(
+      screen.getByRole('button', { name: new RegExp(quiet[0].title) }),
+    )
+    await userEvent.keyboard('{ArrowRight}')
+    expect(params(router).get('spiel')).toBe(quiet[1].id)
   })
 
   it('öffnet ein Spiel per Kartenklick als ?spiel=', async () => {

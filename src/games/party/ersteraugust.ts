@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Papier', 'Leim', 'Schnur'],
   tags: ['gruppe'],
   seasons: ['sommer'],
+  occasions: ['august'],
   order: 410,
   steps: [
     'Bastelt Lampions aus Papier: Ein Blatt falten, einschneiden, zu einer Röhre kleben.',

@@ -1,7 +1,7 @@
 .bg {
   position: fixed;
   inset: 0;
-  background: #2a245366;
+  background: var(--scrim);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -13,9 +13,9 @@
   max-height: 94vh;
   overflow: auto;
   /* Helle Tönung der Kategorie-Farbe statt immer Creme */
-  background: color-mix(in srgb, var(--soft) 55%, #fff);
+  background: color-mix(in srgb, var(--soft) 55%, var(--surface));
   /* Karten-Kanten ebenfalls in der Kategoriefarbe statt Beige */
-  --edge: color-mix(in srgb, var(--soft), #2a2453 14%);
+  --edge: color-mix(in srgb, var(--soft), var(--shade) 14%);
   --lift: 0 4px 0 var(--edge);
   --lift-sm: 0 3px 0 var(--edge);
   border-radius: var(--r-xl) var(--r-xl) 0 0;
@@ -91,6 +91,10 @@
   display: flex;
   justify-content: space-between;
   flex-direction: row-reverse;
+}
+.group {
+  display: flex;
+  gap: 8px;
 }
 .ico {
   width: 44px;
@@ -178,12 +182,12 @@
 }
 .hint {
   background: var(--peach);
-  color: #8a3418;
+  color: var(--hint-ink);
 }
 .tool {
   /* Flächen und Kanten in den Werkzeugen in der Kategoriefarbe */
-  --tint: color-mix(in srgb, var(--soft) 65%, #fff);
-  --tint-edge: color-mix(in srgb, var(--soft), #2a2453 16%);
+  --tint: color-mix(in srgb, var(--soft) 65%, var(--surface));
+  --tint-edge: color-mix(in srgb, var(--soft), var(--shade) 16%);
   text-align: center;
   border-radius: var(--r-lg);
   padding: 16px;

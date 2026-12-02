@@ -17,4 +17,5 @@ export default defineGame({
     'Werdet immer schneller!',
   ],
   learn: 'Rhythmus, Sprache und Koordination verbinden.',
+  tool: 'rhythm',
 })

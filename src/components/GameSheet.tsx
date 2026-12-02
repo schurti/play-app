@@ -7,7 +7,9 @@ import { gameNavState, useGameNav } from '../hooks/useGameNav'
 import { useTimers } from '../hooks/useTimers'
 import { useTouchGestures } from '../hooks/useTouchGestures'
 import { useVisibleGames } from '../hooks/useVisibleGames'
+import { useWakeLock } from '../hooks/useWakeLock'
 import { stopSpeech } from '../lib/audio'
+import { shareGame } from '../lib/share'
 import { useProgress } from '../store/progress'
 import { TOOLS } from '../tools/registry'
 import Art from './Art'
@@ -173,6 +175,12 @@ function SheetBody({ game, onStep, stepped = false }: BodyProps) {
     return () => timers.clear(id)
   }, [game.id, stepped, timers])
 
+  const onShare = async () => {
+    const r = await shareGame(game)
+    if (r === 'copied') toast('🔗 Anleitung und Link kopiert')
+    if (r === 'failed') toast('Teilen geht hier leider nicht')
+  }
+
   const onFav = () => {
     const now = useProgress.getState().toggleFav(game.id)
     toast(now ? '❤️ Zu Favoriten hinzugefügt' : 'Aus Favoriten entfernt')
@@ -246,9 +254,36 @@ function SheetBody({ game, onStep, stepped = false }: BodyProps) {
             </>
           )}
           <div className={styles.icons}>
-            <button className={styles.ico} aria-label="Favorit" onClick={onFav}>
-              {fav ? '❤️' : '🤍'}
-            </button>
+            <span className={styles.group}>
+              <button
+                className={styles.ico}
+                aria-label="Teilen"
+                onClick={() => void onShare()}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 3 V15 M7 8 L12 3 L17 8 M5 12 V19 a2 2 0 0 0 2 2 H17 a2 2 0 0 0 2 -2 V12"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+              <button
+                className={styles.ico}
+                aria-label="Favorit"
+                onClick={onFav}
+              >
+                {fav ? '❤️' : '🤍'}
+              </button>
+            </span>
             <button
               className={styles.ico}
               aria-label="Schliessen"
@@ -310,6 +345,8 @@ export default function GameSheet() {
   const game = id ? getGame(id) : undefined
   const navigate = useNavigate()
   const location = useLocation()
+  // Bildschirm bleibt an, solange ein Spiel offen ist
+  useWakeLock(Boolean(game))
   const navState = useMemo(() => gameNavState(location.state), [location.state])
   // Blätter-Reihenfolge: die Liste, aus der das Spiel geöffnet wurde,
   // sonst die Liste der aktuellen Seite (z. B. nach einem Deep-Link).

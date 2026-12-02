@@ -34,7 +34,7 @@
   border-radius: var(--r-lg);
   overflow: hidden;
   background: var(--soft);
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--soft), #2a2453 14%);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--soft), var(--shade) 14%);
 }
 .scene {
   position: absolute;
@@ -64,4 +64,32 @@
   font-size: 26px;
   font-weight: 900;
   line-height: 1.1;
+}
+/* Filter-Knopf fix, Schnellfilter daneben seitlich scrollbar */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Filterleiste und aktive Filter, mit Abstand zur Liste */
+.tools {
+  margin-bottom: 14px;
+}
+.filters > button {
+  flex: 0 0 auto;
+}
+.filters > div {
+  flex: 1;
+  min-width: 0;
+  margin: 0 -16px 0 0;
+  padding: 2px 16px 4px 2px;
+}
+.reset {
+  margin-top: 10px;
+  border: 0;
+  border-radius: 99px;
+  padding: 9px 16px;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--lavender);
 }

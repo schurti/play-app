@@ -9,6 +9,7 @@ export default defineGame({
   minutes: 20,
   items: ['Becher', 'Ballon', 'Klebeband', 'Papier'],
   tags: ['gruppe'],
+  occasions: ['silvester', 'fasnacht'],
   order: 380,
   steps: [
     'Schneidet den Boden eines Plastikbechers ab.',

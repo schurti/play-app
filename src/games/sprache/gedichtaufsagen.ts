@@ -9,6 +9,7 @@ export default defineGame({
   minutes: 15,
   items: [],
   tags: ['gruppe'],
+  occasions: ['samichlaus'],
   order: 480,
   steps: [
     'Wählt ein kurzes Gedicht oder einen Vers – für Grosi zum Geburtstag oder für den Samichlaus.',

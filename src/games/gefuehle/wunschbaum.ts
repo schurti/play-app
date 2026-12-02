@@ -9,6 +9,7 @@ export default defineGame({
   minutes: 20,
   items: ['Papier', 'Stifte', 'Schnur'],
   tags: ['gruppe'],
+  occasions: ['silvester'],
   order: 390,
   steps: [
     'Stellt einen Ast in eine Vase oder malt einen Baum an die Wand.',

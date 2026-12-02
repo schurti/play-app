@@ -10,7 +10,14 @@ import Art from './Art'
 import styles from './CategoryChips.module.css'
 
 /** Die Kategorien derselben Themenwelt als Chips (aktive hervorgehoben). */
-export default function CategoryChips({ current }: { current: CategoryId }) {
+export default function CategoryChips({
+  current,
+  search = '',
+}: {
+  current: CategoryId
+  /** Such-Parameter (Filter), die beim Wechsel erhalten bleiben */
+  search?: string
+}) {
   const rowRef = useRef<HTMLDivElement>(null)
   const world = worldOf(current)
 
@@ -26,7 +33,7 @@ export default function CategoryChips({ current }: { current: CategoryId }) {
       {world.cats.map((id) => (
         <Link
           key={id}
-          to={'/k/' + id}
+          to={{ pathname: '/k/' + id, search }}
           replace
           aria-current={id === current ? 'page' : undefined}
           className={

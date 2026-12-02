@@ -9,6 +9,7 @@ export default defineGame({
   minutes: 20,
   items: ['Spiegel', 'Pinsel', 'Schwamm'],
   tags: ['gruppe'],
+  occasions: ['fasnacht'],
   order: 500,
   steps: [
     'Besorgt Kinderschminke und legt einen Spiegel bereit.',

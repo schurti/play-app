@@ -1,6 +1,6 @@
+import type { Occasion } from '../games/occasions'
 import type { Game, Season } from '../games/types'
-
-const MS_PER_DAY = 864e5
+import { activeOccasion, dayNumber } from './occasions'
 
 export const SEASON_LABEL: Record<Season, { name: string; emoji: string }> = {
   fruehling: { name: 'Frühling', emoji: '🌷' },
@@ -20,20 +20,42 @@ export function seasonOf(date: Date): Season {
 
 export const fitsSeason = (g: Game, s: Season) => !!g.seasons?.includes(s)
 
+export interface DailyPick {
+  game: Game
+  /** Ausgewählt, weil gerade dieser Anlass ist */
+  occasion?: Occasion
+}
+
 /**
  * Spiel des Tages: gleiches Spiel für den ganzen lokalen Kalendertag.
- * Jeden zweiten Tag kommt ein Spiel zur aktuellen Jahreszeit, sonst ein
- * ganzjähriges. Spiele, die nur zu einer anderen Jahreszeit passen, kommen nie.
+ * Jeden zweiten Tag kommt ein besonderes Spiel – zum aktuellen Anlass
+ * (Samichlaus, Ostern …) oder sonst zur Jahreszeit –, an den anderen Tagen
+ * ein ganzjähriges. Spiele, die nur zu einer anderen Jahreszeit oder zu
+ * einem Anlass passen, kommen ausserhalb dieser Zeit nie.
  */
-export function gameOfTheDay(games: readonly Game[], date: Date): Game {
-  const day = Math.floor(
-    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / MS_PER_DAY,
-  )
+export function dailyPick(games: readonly Game[], date: Date): DailyPick {
+  const day = dayNumber(date)
+  const special = day % 2 === 0
+  const occ = activeOccasion(date)
+  if (special && occ) {
+    const pool = games.filter((g) => g.occasions?.includes(occ.occasion))
+    if (pool.length) {
+      // jeder besondere Tag im Zeitfenster ein anderes Spiel des Anlasses
+      const k = Math.floor(day / 2) - Math.ceil(occ.start / 2)
+      return { game: pool[k % pool.length], occasion: occ.occasion }
+    }
+  }
   const season = seasonOf(date)
-  const seasonal = games.filter((g) => fitsSeason(g, season))
+  const seasonal = games.filter(
+    (g) => fitsSeason(g, season) && !g.occasions?.length,
+  )
   const yearRound = games.filter((g) => !g.seasons?.length)
-  const pool = day % 2 === 0 && seasonal.length ? seasonal : yearRound
-  return pool[Math.floor(day / 2) % pool.length]
+  const pool = special && seasonal.length ? seasonal : yearRound
+  return { game: pool[Math.floor(day / 2) % pool.length] }
+}
+
+export function gameOfTheDay(games: readonly Game[], date: Date): Game {
+  return dailyPick(games, date).game
 }
 
 /** Lokaler Kalendertag, z. B. „2026-12-02“. */

@@ -19,4 +19,5 @@ export default defineGame({
   ],
   learn: 'Reaktion, Zuhören und Bewegungen merken.',
   variants: 'Neue Rufe erfinden: „Blitz!“ = einfrieren, „Erdbeben!“ = wackeln.',
+  tool: 'dance',
 })

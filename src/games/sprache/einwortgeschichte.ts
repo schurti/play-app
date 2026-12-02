@@ -17,4 +17,5 @@ export default defineGame({
     'Varianten: ein Ein-Wort-Brief, eine Ein-Wort-Warnung oder ein Ein-Wort-Rezept.',
   ],
   learn: 'Zuhören, gemeinsam denken und Sätze bauen.',
+  tool: 'story',
 })

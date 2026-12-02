@@ -1,4 +1,5 @@
 import { CATEGORIES, worldOf } from '../games/categories'
+import { OCCASIONS } from '../games/occasions'
 import { placeOf, type Game } from '../games/types'
 
 /**
@@ -58,6 +59,15 @@ const SYNONYMS: Record<string, string[]> = {
   backen: ['backen', 'kochen'],
   turnen: ['bewegung'],
   sport: ['bewegung'],
+  nikolaus: ['samichlaus'],
+  chlaus: ['samichlaus'],
+  weihnachten: ['weihnachten', 'advent'],
+  neujahr: ['neujahr', 'silvester'],
+  fasching: ['fasnacht'],
+  karneval: ['fasnacht'],
+  bundesfeier: ['august'],
+  osterhase: ['ostern'],
+  laterne: ['rabeliechtli', 'laterne'],
 }
 
 interface Field {
@@ -89,6 +99,7 @@ function fieldsOf(g: Game): Field[] {
     g.minAge <= 2 ? 'kleinkind kleinste' : '',
     g.tool ? 'app' : '',
     g.items.length ? '' : 'ohne material',
+    ...(g.occasions ?? []).map((o) => OCCASIONS[o].title),
   ].join(' ')
   f = [
     field(g.title, WEIGHT.title),

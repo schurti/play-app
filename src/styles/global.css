@@ -53,3 +53,25 @@ button {
   white-space: nowrap;
   border: 0;
 }
+
+/* Kategoriefarben (catVars): Pastellfläche und Textfarbe je nach Modus.
+   Im Dunkeln ein gedämpfter Ton bzw. aufgehellter Text. */
+[style*='--soft-l'] {
+  --soft: var(--soft-l);
+  --c-text: var(--c);
+}
+@media (prefers-color-scheme: dark) {
+  [style*='--soft-l'] {
+    --soft: var(--soft-d);
+    --c-text: var(--c-d);
+  }
+}
+
+/* Dunkel: gezeichnete Szenen mit der Fläche verrechnen, damit sie nicht blenden */
+@media (prefers-color-scheme: dark) {
+  svg.scene {
+    /* Mit der dunklen Kategoriefläche multiplizieren: hell wird Fläche,
+       Formen bleiben als dunklere Töne sichtbar */
+    mix-blend-mode: multiply;
+  }
+}

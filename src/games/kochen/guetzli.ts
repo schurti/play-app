@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Mehl', 'Ausstechformen', 'Teller'],
   tags: ['gruppe'],
   seasons: ['winter'],
+  occasions: ['advent'],
   order: 100,
   steps: [
     'Knetet einen einfachen Mürbeteig (oder kauft einen fertigen).',

@@ -9,6 +9,7 @@ export default defineGame({
   minutes: 10,
   items: ['Papier', 'Stifte'],
   tags: ['allein', 'leise'],
+  occasions: ['samichlaus'],
   order: 170,
   steps: [
     'Zeichnet ein Haus mit Dach und einem Kreuz im Viereck, in einem Zug.',
@@ -17,4 +18,5 @@ export default defineGame({
     'Wo muss man anfangen, damit es klappt?',
   ],
   learn: 'Ausprobieren, Strategie und Feinmotorik.',
+  tool: 'draw',
 })

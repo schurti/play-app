@@ -17,4 +17,5 @@ export default defineGame({
     'Spielt dann zu zweit: Wer errät, was es werden soll?',
   ],
   learn: 'Linien planen und mutig zeichnen.',
+  tool: 'draw',
 })

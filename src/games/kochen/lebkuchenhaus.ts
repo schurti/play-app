@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Teller'],
   tags: ['gruppe'],
   seasons: ['winter'],
+  occasions: ['advent'],
   order: 340,
   steps: [
     'Backt oder kauft Lebkuchen-Platten für Wände und Dach.',

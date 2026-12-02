@@ -17,4 +17,5 @@ export default defineGame({
     'So geht es über alle fünf Finger.',
   ],
   learn: 'Atem und Bewegung verbinden und ruhig werden.',
+  tool: 'breath',
 })

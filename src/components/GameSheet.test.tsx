@@ -132,6 +132,23 @@ describe('GameSheet', () => {
     )
   })
 
+  it('teilt ein Spiel; ohne Teilen-Menü wird kopiert und gemeldet', async () => {
+    const writeText = vi.fn(() => Promise.resolve())
+    vi.stubGlobal('navigator', {
+      ...navigator,
+      share: undefined,
+      clipboard: { writeText },
+    })
+    renderAt('/?spiel=farben')
+    await userEvent.click(screen.getByRole('button', { name: 'Teilen' }))
+    expect(writeText).toHaveBeenCalledWith(
+      expect.stringContaining('Farben-Jagd'),
+    )
+    expect(
+      await screen.findByText('🔗 Anleitung und Link kopiert'),
+    ).toBeInTheDocument()
+  })
+
   it('schaltet Favoriten um und meldet es', async () => {
     renderAt('/?spiel=farben')
     await userEvent.click(screen.getByRole('button', { name: 'Favorit' }))
@@ -173,7 +190,7 @@ describe('GameSheet', () => {
   it('setzt die Kategorie-Farben als Variablen auf den Dialog', () => {
     renderAt('/?spiel=sternenhimmel')
     const dialog = screen.getByRole('dialog')
-    expect(dialog.style.getPropertyValue('--soft')).toBe('#E5E9F2')
+    expect(dialog.style.getPropertyValue('--soft-l')).toBe('#E5E9F2')
   })
 
   describe('Gesten', () => {

@@ -17,4 +17,5 @@ export default defineGame({
     'Fünfmal wiederholen.',
   ],
   learn: 'Bewusst atmen, um sich zu beruhigen.',
+  tool: 'breath',
 })

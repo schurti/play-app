@@ -5,7 +5,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: #2a245366;
+  background: var(--scrim);
 }
 .sheet {
   position: relative;

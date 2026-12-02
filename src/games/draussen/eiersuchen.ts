@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Ei', 'Eierkarton'],
   tags: ['gruppe'],
   seasons: ['fruehling'],
+  occasions: ['ostern'],
   order: 680,
   steps: [
     'Färbt oder bemalt hart gekochte Eier – oder nehmt Schoggi-Eier.',

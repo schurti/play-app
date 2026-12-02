@@ -9,9 +9,9 @@
   border-radius: 99px;
   text-align: center;
   font-weight: 800;
-  color: #fff;
+  color: var(--on-ink);
   background: var(--ink);
-  box-shadow: 0 4px 0 #120e2e;
+  box-shadow: 0 4px 0 var(--ink-edge);
   /* Ruhezustand: komplett oberhalb des Bildschirms und unsichtbar,
      unabhängig von der eigenen Höhe. Bleibt im Barrierefreiheits-Baum,
      damit Screenreader neue Meldungen ansagen. */

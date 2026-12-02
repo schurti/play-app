@@ -17,4 +17,5 @@ export default defineGame({
     'Gebt den Becher im Kreis weiter, ohne aus dem Takt zu kommen.',
   ],
   learn: 'Rhythmus, Koordination und Konzentration.',
+  tool: 'rhythm',
 })

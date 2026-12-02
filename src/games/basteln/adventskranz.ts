@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Schnur'],
   tags: ['gruppe'],
   seasons: ['winter'],
+  occasions: ['advent'],
   order: 760,
   steps: [
     'Sammelt Tannenzweige, Zapfen, Beeren und trockene Orangenscheiben.',

@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Kleider', 'Töpfe', 'Papier'],
   tags: ['gruppe'],
   seasons: ['winter'],
+  occasions: ['fasnacht'],
   order: 400,
   steps: [
     'Verkleidet euch mit allem, was ihr findet: Masken, Hüte, alte Kleider.',

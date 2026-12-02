@@ -9,6 +9,7 @@ export default defineGame({
   minutes: 20,
   items: ['Karton', 'Stifte', 'Klebeband'],
   tags: ['allein'],
+  occasions: ['fasnacht'],
   order: 100,
   steps: [
     'Schneidet einen Kartonstreifen, der um den Kopf passt.',

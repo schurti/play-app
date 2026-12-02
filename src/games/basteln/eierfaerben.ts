@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Ei', 'Töpfe', 'Essig & Natron', 'Wasser'],
   tags: ['gruppe'],
   seasons: ['fruehling'],
+  occasions: ['ostern'],
   order: 520,
   steps: [
     'Kocht in Töpfen Farbbäder: Zwiebelschalen (braun), Rotkabis (blau), Kurkuma (gelb), Randen (rosa) mit einem Schuss Essig.',

@@ -488,7 +488,7 @@ export default function Scene({
 }) {
   return (
     <svg
-      className={className}
+      className={className ? `scene ${className}` : 'scene'}
       viewBox={`${W.x} 0 ${W.w} 140`}
       preserveAspectRatio="xMidYMax slice"
       aria-hidden="true"

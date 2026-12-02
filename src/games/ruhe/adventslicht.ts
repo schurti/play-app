@@ -10,6 +10,7 @@ export default defineGame({
   items: [],
   tags: ['gruppe', 'leise'],
   seasons: ['winter'],
+  occasions: ['advent'],
   order: 360,
   steps: [
     'Zündet am Abend zusammen eine Kerze an, zum Beispiel am Adventskranz.',

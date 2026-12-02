@@ -65,7 +65,7 @@
   color: var(--ink);
   text-decoration: none;
   background: var(--butter);
-  box-shadow: 0 4px 0 #e6c96f;
+  box-shadow: 0 4px 0 var(--butter-edge);
 }
 .wish > span:nth-child(2) {
   flex: 1;

@@ -46,7 +46,7 @@ describe('matchGame', () => {
     expect(matchGame(g('kniereiter'), f({ age: 4 }))).toBe(true)
     expect(matchGame(g('kniereiter'), f({ age: 5 }))).toBe(false)
     expect(matchGame(g('farben'), f({ age: 1 }))).toBe(false)
-    expect(count({ age: 2 })).toBe(64)
+    expect(count({ age: 2 })).toBe(65)
     expect(count({ age: 6 })).toBe(GAMES.length - 33)
   })
   it('Dauer', () => {
@@ -56,7 +56,7 @@ describe('matchGame', () => {
   })
   it('Mitspieler', () => {
     expect(count({ who: 'allein' })).toBe(526)
-    expect(count({ who: 'gruppe' })).toBe(678)
+    expect(count({ who: 'gruppe' })).toBe(680)
   })
   it('Ort: „beides“ zählt für drinnen und draussen', () => {
     expect(matchGame(g('stabfangen'), f({ place: 'drinnen' }))).toBe(true)

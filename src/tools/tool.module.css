@@ -68,10 +68,10 @@
 }
 .secret {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   border-radius: var(--r-lg);
   padding: 22px 12px;
-  box-shadow: 0 4px 0 #120e2e;
+  box-shadow: 0 4px 0 var(--ink-edge);
   font-weight: 900;
   font-size: 20px;
   border: 0;
@@ -187,7 +187,7 @@
   height: 34px;
   border-radius: 50%;
   border: 3px solid #fff;
-  box-shadow: 0 0 0 2px #0002;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 15%, transparent);
 }
 .pal button.on {
   box-shadow: 0 0 0 3px var(--ink);

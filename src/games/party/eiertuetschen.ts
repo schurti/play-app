@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Ei', 'Farbe'],
   tags: ['gruppe'],
   seasons: ['fruehling'],
+  occasions: ['ostern'],
   order: 210,
   steps: [
     'Färbt oder bemalt hart gekochte Eier.',

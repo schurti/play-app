@@ -17,4 +17,5 @@ export default defineGame({
     'Dann fragt ihr: „Wo ist der Hund?“ – das Kind zeigt.',
   ],
   learn: 'Erste Wörter, Tierlaute und Zeigen.',
+  tool: 'animal',
 })

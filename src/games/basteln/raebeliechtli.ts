@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Löffel', 'Schnur'],
   tags: ['gruppe'],
   seasons: ['herbst'],
+  occasions: ['raebeliechtli'],
   order: 350,
   steps: [
     'Schneidet bei einer Räbe oben einen Deckel ab.',

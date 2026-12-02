@@ -1,6 +1,7 @@
 import type { ToolId } from '../tools/ids'
 import type { CategoryId } from './categories'
 import type { Item } from './items'
+import type { Occasion } from './occasions'
 
 export type Tag = 'allein' | 'gruppe' | 'leise'
 
@@ -23,6 +24,8 @@ export interface Game {
   place?: Exclude<Place, 'drinnen'>
   /** Passt besonders zu diesen Jahreszeiten (für das Spiel des Tages). Ohne Angabe: ganzjährig. */
   seasons?: Season[]
+  /** Passt zu diesen Anlässen (Spiel des Tages und Entdecken in dieser Zeit). */
+  occasions?: Occasion[]
   order: number
   steps: string[]
   learn: string

@@ -17,4 +17,5 @@ export default defineGame({
     'Ruft zwischendurch: „Jetzt nur rote Sachen!“',
   ],
   learn: 'Weiterzählen – und nebenbei wird es ordentlich.',
+  tool: 'number',
 })

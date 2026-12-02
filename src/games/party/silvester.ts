@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Papier', 'Stifte', 'Ballon'],
   tags: ['gruppe'],
   seasons: ['winter'],
+  occasions: ['silvester'],
   order: 420,
   steps: [
     'Feiert das neue Jahr schon am frühen Abend – mit einer Uhr, die ihr auf 12 stellt.',

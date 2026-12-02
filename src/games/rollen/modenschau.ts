@@ -17,4 +17,5 @@ export default defineGame({
     'Das Publikum klatscht und macht Fotos.',
   ],
   learn: 'Selbstvertrauen und Fantasie.',
+  tool: 'dance',
 })

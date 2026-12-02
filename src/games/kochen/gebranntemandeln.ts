@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Töpfe', 'Backpapier', 'Gewürze'],
   tags: ['gruppe'],
   seasons: ['winter'],
+  occasions: ['advent'],
   order: 320,
   steps: [
     'Gebt Zucker, Wasser und Zimt in eine beschichtete Pfanne und lasst es aufkochen.',

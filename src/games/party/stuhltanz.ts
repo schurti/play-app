@@ -18,4 +18,5 @@ export default defineGame({
   ],
   learn: 'Reaktion, Hören und gut verlieren.',
   variants: 'Für Kleine: Gleich viele Stühle wie Kinder, niemand scheidet aus.',
+  tool: 'dance',
 })

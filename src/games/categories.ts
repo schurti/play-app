@@ -136,7 +136,13 @@ export const CATEGORY_IDS = Object.keys(CATEGORIES) as readonly CategoryId[]
 /** CSS-Variablen --c (Akzent) und --soft (Pastell) für eine Kategorie. */
 export function catVars(id: CategoryId): CSSProperties {
   const c = CATEGORIES[id]
-  return { '--c': c.color, '--soft': c.soft } as CSSProperties
+  // Hell/dunkel wählt global.css über [style*='--soft-l'] aus.
+  return {
+    '--c': c.color,
+    '--c-d': `color-mix(in srgb, ${c.color} 55%, #fff)`,
+    '--soft-l': c.soft,
+    '--soft-d': `color-mix(in srgb, ${c.color} 32%, #17142b)`,
+  } as CSSProperties
 }
 
 export interface World {

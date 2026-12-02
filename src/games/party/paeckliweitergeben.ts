@@ -19,4 +19,5 @@ export default defineGame({
   learn: 'Warten, Weitergeben und Spannung.',
   adultNote:
     'Zwischen die Schichten kleine Zettel mit Aufgaben legen, damit alle etwas bekommen.',
+  tool: 'dance',
 })

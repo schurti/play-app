@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Papier', 'Klebeband', 'Schnur', 'Stifte'],
   tags: ['gruppe'],
   seasons: ['winter'],
+  occasions: ['advent'],
   order: 500,
   steps: [
     'Die Kinder sind Wichtel in der Geschenk-Werkstatt.',

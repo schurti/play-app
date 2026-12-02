@@ -17,4 +17,5 @@ export default defineGame({
     'Wenn das Kind will, darf es führen und die Richtung sagen.',
   ],
   learn: 'Rhythmus, Gleichgewicht und Nähe.',
+  tool: 'dance',
 })

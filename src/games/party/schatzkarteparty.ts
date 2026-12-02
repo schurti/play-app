@@ -18,4 +18,5 @@ export default defineGame({
     'Am Ende finden alle zusammen die Schatzkiste.',
   ],
   learn: 'Zusammenarbeit und Bilder lesen.',
+  tool: 'treasure',
 })

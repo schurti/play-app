@@ -1,4 +1,7 @@
 :root {
+  /* Folgt der Systemeinstellung (hell/dunkel), auch für Formularelemente */
+  color-scheme: light dark;
+
   /* Flächen */
   --bg: #fff6e6;
   --surface: #ffffff;
@@ -28,4 +31,44 @@
   --r-md: 16px;
   --lift: 0 4px 0 var(--edge);
   --lift-sm: 0 3px 0 var(--edge);
+
+  /* Abgeleitet */
+  --on-ink: #ffffff;
+  --shade: #2a2453;
+  --scrim: #2a245366;
+  --butter-edge: #e6c96f;
+  --hint-ink: #8a3418;
+  --ink-edge: #120e2e;
+}
+
+/* Dunkel: tiefes Indigo statt Creme, Pastelle werden gedämpfte Töne */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17142b;
+    --surface: #25213f;
+    --cream: #2c2748;
+    --line: #3a3458;
+    --edge: #0e0b1e;
+
+    --ink: #f1edff;
+    --muted: #a8a2c6;
+
+    --coral: #ff7656;
+    --coral-edge: #b8402a;
+    --butter: #4a3f1f;
+    --mint: #1f3a2a;
+    --mint-ink: #7fd394;
+    --lavender: #3b3366;
+    --peach: #4a2d27;
+    --sky: #1c3443;
+    --grass: #4f7a35;
+    --grass-dark: #3c6128;
+
+    --on-ink: #17142b;
+    --shade: #000000;
+    --scrim: #000000a6;
+    --butter-edge: #2c2512;
+    --hint-ink: #ffc2ad;
+    --ink-edge: #8f88b8;
+  }
 }

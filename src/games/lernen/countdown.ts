@@ -9,6 +9,7 @@ export default defineGame({
   minutes: 5,
   items: [],
   tags: ['allein', 'gruppe'],
+  occasions: ['silvester'],
   order: 250,
   steps: [
     'Kauert euch klein wie eine Rakete auf der Startrampe.',

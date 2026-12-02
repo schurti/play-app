@@ -17,4 +17,5 @@ export default defineGame({
     'Versteckt einen Schatz auf einer „Insel“ und sucht ihn mit der Karte.',
   ],
   learn: 'Fantasie, Abenteuer und Karten lesen.',
+  tool: 'treasure',
 })

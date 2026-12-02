@@ -10,6 +10,7 @@ export default defineGame({
   items: ['Bücher', 'Kleider'],
   tags: ['gruppe'],
   seasons: ['winter'],
+  occasions: ['samichlaus'],
   order: 300,
   steps: [
     'Ein Kind verkleidet sich als Samichlaus: roter Mantel, Bart aus Watte, ein grosses Buch.',

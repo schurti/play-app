@@ -10,6 +10,7 @@ export default defineGame({
   items: ['WC-Rollen', 'Papier', 'Stifte', 'Leim', 'Schnur'],
   tags: ['gruppe'],
   seasons: ['winter'],
+  occasions: ['advent'],
   order: 500,
   steps: [
     'Sammelt 24 WC-Rollen.',

@@ -17,4 +17,5 @@ export default defineGame({
     'Zum Einschlafen besonders schön.',
   ],
   learn: 'Zusammenhänge erfinden und frei erzählen.',
+  tool: 'story',
 })
