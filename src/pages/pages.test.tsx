@@ -56,7 +56,7 @@ describe('Entdecken', () => {
       .getAllByRole('link')
       .filter((a) => a.getAttribute('href')?.startsWith('/k/'))
     expect(tiles).toHaveLength(21)
-    expect(screen.getByRole('link', { name: /Ruhe\s*34 Spiele/ })).toBeVisible()
+    expect(screen.getByRole('link', { name: /Ruhe\s*55 Spiele/ })).toBeVisible()
   })
 
   it('führt über das Suchfeld zur Suche', async () => {
@@ -92,12 +92,12 @@ describe('Entdecken', () => {
 describe('Kategorie-Seite', () => {
   it('zeigt Kopf, Spiele und die Kategorien derselben Welt', async () => {
     const router = renderAt('/')
-    await userEvent.click(screen.getByRole('link', { name: /Ruhe\s*34/ }))
+    await userEvent.click(screen.getByRole('link', { name: /Ruhe\s*55/ }))
     expect(router.state.location.pathname).toBe('/k/ruhe')
     expect(
       screen.getByRole('heading', { level: 2, name: 'Ruhe' }),
     ).toBeVisible()
-    expect(screen.getByText('34 Spiele')).toBeInTheDocument()
+    expect(screen.getByText('55 Spiele')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Ruhe' })).toHaveAttribute(
       'aria-current',
       'page',
