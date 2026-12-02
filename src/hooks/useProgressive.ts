@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
+const sameItems = <T>(a: readonly T[], b: readonly T[]) =>
+  a.length === b.length && a.every((x, i) => x === b[i])
+
 /**
  * Zeigt lange Listen schrittweise an: zuerst `step` Einträge, weitere,
  * sobald das Ende der Liste in die Nähe des Bildschirms kommt.
@@ -7,10 +10,13 @@ import { useEffect, useRef, useState } from 'react'
 export function useProgressive<T>(items: readonly T[], step = 30) {
   const [n, setN] = useState(step)
   const [prev, setPrev] = useState(items)
-  // Neue Liste (z. B. andere Suche): wieder von vorne beginnen
+  // Neue Liste (z. B. andere Suche): wieder von vorne beginnen. Nur der Inhalt
+  // zählt: Seiten berechnen ihre Liste bei jedem Render neu (etwa wenn ein
+  // Spiel geöffnet wird), das darf die Liste nicht kürzen – sonst springt
+  // die Seite nach oben.
   if (prev !== items) {
     setPrev(items)
-    setN(step)
+    if (!sameItems(prev, items)) setN(step)
   }
   const sentinel = useRef<HTMLDivElement>(null)
   const more = n < items.length
