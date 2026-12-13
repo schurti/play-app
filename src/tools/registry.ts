@@ -22,6 +22,9 @@ import AnimalFactsTool from './animalfacts/AnimalFactsTool'
 import FishTool from './fish/FishTool'
 import PairsTool from './pairs/PairsTool'
 import RobotTool from './robot/RobotTool'
+import SoundTool from './sound/SoundTool'
+import SyllableTool from './syllable/SyllableTool'
+import PatternTool from './pattern/PatternTool'
 
 /** Alle Werkzeuge statisch gebündelt (offline-sicher); ein fehlendes Werkzeug ist ein Typfehler. */
 export const TOOLS: Record<ToolId, ComponentType<ToolProps>> = {
@@ -46,4 +49,7 @@ export const TOOLS: Record<ToolId, ComponentType<ToolProps>> = {
   fish: FishTool,
   pairs: PairsTool,
   robot: RobotTool,
+  sound: SoundTool,
+  syllable: SyllableTool,
+  pattern: PatternTool,
 }

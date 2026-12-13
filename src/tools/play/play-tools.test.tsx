@@ -6,6 +6,7 @@ import PairsTool from '../pairs/PairsTool'
 import { robotTask, step, type Dir, type RobotTask } from '../robot/level'
 import RobotTool, { RESET_MS, STEP_MS } from '../robot/RobotTool'
 import { CELEBRATE_MS } from './useRound'
+import { seeded } from '../../test/seeded'
 
 vi.mock('../../lib/audio', () => ({
   tone: vi.fn(),
@@ -13,16 +14,6 @@ vi.mock('../../lib/audio', () => ({
   speak: vi.fn(),
   stopSpeech: vi.fn(),
 }))
-
-function seeded(seed: number): () => number {
-  let a = seed
-  return () => {
-    a = (a + 0x6d2b79f5) | 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
 
 const fish = getGame('mengenfischen')!
 const pairs = getGame('paarefinden')!

@@ -20,6 +20,9 @@ export const TOOL_IDS = [
   'fish',
   'pairs',
   'robot',
+  'sound',
+  'syllable',
+  'pattern',
 ] as const
 
 export type ToolId = (typeof TOOL_IDS)[number]

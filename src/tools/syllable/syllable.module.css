@@ -1,0 +1,91 @@
+.picture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: var(--r-lg);
+  padding: 12px 22px;
+  background: var(--tint, var(--bg));
+  box-shadow: 0 4px 0 var(--tint-edge, var(--edge));
+}
+.split {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.split span + span::before {
+  content: '·';
+  margin: 0 3px;
+  color: var(--muted);
+}
+.split .a {
+  color: var(--c, var(--ink));
+}
+.beats {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  min-height: 24px;
+}
+.beat,
+.ghost {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+.beat {
+  background: var(--c, var(--ink));
+  animation: pop 0.25s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.ghost {
+  box-shadow: inset 0 0 0 3px var(--tint-edge, var(--edge));
+}
+@keyframes pop {
+  from {
+    transform: scale(0.3);
+  }
+}
+.drumRow {
+  display: flex;
+  justify-content: center;
+}
+.drum {
+  border: 0;
+  background: none;
+  padding: 6px;
+  line-height: 0;
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+.drum:active:not(:disabled) {
+  transform: scale(0.9);
+}
+.options {
+  display: grid;
+  gap: 10px;
+}
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-radius: var(--r-md);
+  padding: 10px 4px;
+  background: var(--tint, var(--bg));
+  box-shadow: 0 4px 0 var(--tint-edge, var(--edge));
+}
+.option .split {
+  font-size: 14px;
+}
+.option:disabled {
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .beat {
+    animation: none;
+  }
+}
