@@ -9,9 +9,9 @@ const gameFiles = Object.entries(files).filter(
 )
 
 describe('Spiele', () => {
-  it('hat 1127 Spiele', () => {
-    expect(GAMES).toHaveLength(1127)
-    expect(gameFiles).toHaveLength(1127)
+  it('hat 1130 Spiele', () => {
+    expect(GAMES).toHaveLength(1130)
+    expect(gameFiles).toHaveLength(1130)
   })
 
   it('hat die erwarteten Anzahlen je Kategorie', () => {
@@ -22,9 +22,9 @@ describe('Spiele', () => {
       ]),
     )
     expect(counts).toEqual({
-      lernen: 99,
+      lernen: 100,
       sprache: 49,
-      knobeln: 44,
+      knobeln: 46,
       malen: 56,
       papier: 56,
       bewegung: 86,
@@ -71,6 +71,14 @@ describe('Spiele', () => {
         GAMES.filter((g) => g.tool === tool),
         tool,
       ).not.toHaveLength(0)
+    }
+  })
+
+  it('verweist bei Bildschirm-Spielen auf ein Spiel in echt', () => {
+    for (const g of GAMES.filter((g) => g.realGame)) {
+      const real = getGame(g.realGame!)
+      expect(real, g.id).toBeDefined()
+      expect(real?.realGame, g.id).toBeUndefined()
     }
   })
 

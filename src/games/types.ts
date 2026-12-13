@@ -32,6 +32,8 @@ export interface Game {
   variants?: string
   adultNote?: string
   tool?: ToolId
+  /** Bei Spielen am Bildschirm: passendes Spiel in echt (ID), das am Rundenende vorgeschlagen wird. */
+  realGame?: string
 }
 
 /** Identität, dient nur der Typprüfung. */

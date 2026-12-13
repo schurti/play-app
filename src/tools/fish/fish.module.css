@@ -1,0 +1,155 @@
+.pond {
+  position: relative;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(ellipse at 30% 20%, #ffffff55, transparent 55%),
+    linear-gradient(180deg, #bfe6f7, #8fcfee);
+  box-shadow: inset 0 -6px 0 #6fb8dd55;
+  overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  .pond {
+    background:
+      radial-gradient(ellipse at 30% 20%, #ffffff22, transparent 55%),
+      linear-gradient(180deg, #1f4d66, #163a4f);
+  }
+}
+.fish {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 0;
+  padding: 2px;
+  background: none;
+  line-height: 0;
+  animation: bob 2.4s ease-in-out infinite;
+}
+.fish img,
+.fish span {
+  display: block;
+}
+.flip img,
+.flip > span {
+  transform: scaleX(-1);
+}
+button.fish:active {
+  scale: 0.85;
+}
+@keyframes bob {
+  50% {
+    translate: 0 -4px;
+  }
+}
+.bucket {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 6px 10px;
+  border-radius: var(--r-md);
+  background: var(--tint, var(--bg));
+  box-shadow: inset 0 0 0 2px var(--tint-edge, var(--edge));
+}
+.bucketIcon {
+  font-size: 30px;
+}
+.caught {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  flex: 1;
+}
+.small {
+  border: 0;
+  background: none;
+  padding: 0;
+  line-height: 0;
+}
+.count {
+  font-size: 28px;
+  font-weight: 900;
+  min-width: 36px;
+  color: var(--c, var(--ink));
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.half:active:not(:disabled) {
+  transform: translateY(2px);
+}
+.badge {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 99px;
+  padding: 0 10px;
+}
+.rows {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 4px 6px;
+  justify-content: center;
+}
+.rows span {
+  line-height: 0;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.rows .gone {
+  opacity: 0.3;
+  transform: translateX(14px);
+}
+.flash {
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+.calc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+}
+.op {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+}
+.equation {
+  font-size: 34px;
+}
+/* Netz mit zehn Plätzen: zwei Fünferreihen */
+.ten {
+  display: grid;
+  grid-template-columns: repeat(5, 36px);
+  gap: 6px;
+}
+.ten span {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffff66;
+}
+.ten .empty {
+  background: none;
+  box-shadow: inset 0 0 0 2px #ffffffaa;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fish {
+    animation: none;
+  }
+}

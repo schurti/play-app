@@ -19,6 +19,9 @@ import MonsterTool from './monster/MonsterTool'
 import ExplainTool from './explain/ExplainTool'
 import TermTool from './term/TermTool'
 import AnimalFactsTool from './animalfacts/AnimalFactsTool'
+import FishTool from './fish/FishTool'
+import PairsTool from './pairs/PairsTool'
+import RobotTool from './robot/RobotTool'
 
 /** Alle Werkzeuge statisch gebündelt (offline-sicher); ein fehlendes Werkzeug ist ein Typfehler. */
 export const TOOLS: Record<ToolId, ComponentType<ToolProps>> = {
@@ -40,4 +43,7 @@ export const TOOLS: Record<ToolId, ComponentType<ToolProps>> = {
   explain: ExplainTool,
   term: TermTool,
   animalfacts: AnimalFactsTool,
+  fish: FishTool,
+  pairs: PairsTool,
+  robot: RobotTool,
 }
