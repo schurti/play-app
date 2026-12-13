@@ -11,17 +11,7 @@ import {
 } from '../robot/level'
 import { afterMiss, afterSolve, afterStruggle, START, STEPS } from './adaptive'
 import { agesFor, initialAge, PLAY_AGES, type PlayAge } from './ages'
-
-/** Wiederholbarer Zufall für die Generatoren. */
-function seeded(seed: number): () => number {
-  let a = seed
-  return () => {
-    a = (a + 0x6d2b79f5) | 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
+import { seeded } from '../../test/seeded'
 
 const each = (fn: (age: PlayAge, step: number, rng: () => number) => void) => {
   for (const age of PLAY_AGES)

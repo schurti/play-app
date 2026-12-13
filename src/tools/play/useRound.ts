@@ -27,6 +27,11 @@ export const RETRY = 'Probier nochmal!'
 /** Wie lange das Lob stehen bleibt, bevor die nächste Aufgabe kommt (ms). */
 export const CELEBRATE_MS = 1200
 
+/** Eine neue Aufgabe gleicht keiner der letzten so vielen … */
+export const AVOID_RECENT = 3
+/** … ausser es kommt nach so vielen Versuchen keine andere (sehr kleine Auswahl). */
+const MAX_TRIES = 20
+
 export interface Feedback {
   kind: 'yay' | 'retry'
   text: string
@@ -50,6 +55,8 @@ interface State<T> {
   feedback: Feedback | null
   /** Eindeutig je Aufgabe: als React-`key` setzt es den Zustand der Spielfläche zurück */
   tick: number
+  /** Schlüssel der letzten Aufgaben, damit keine gleich wieder kommt */
+  recent: string[]
 }
 
 export interface RoundOptions<T> {
@@ -57,6 +64,11 @@ export interface RoundOptions<T> {
   /** Aufgaben pro Runde */
   length: number
   make(age: PlayAge, step: number): T
+  /**
+   * Was zwei Aufgaben gleich macht (z. B. dasselbe Wort). Ohne Angabe: alle Daten.
+   * Gleiche Aufgaben kurz hintereinander sehen aus, als ginge das Spiel nicht weiter.
+   */
+  taskKey?(task: T): string
   rules?: AdaptRules
 }
 
@@ -67,7 +79,10 @@ export interface SolveOptions {
   struggled?: boolean
 }
 
-export interface Round<T> extends Omit<State<T>, 'adapt' | 'taskMisses'> {
+export interface Round<T> extends Omit<
+  State<T>,
+  'adapt' | 'taskMisses' | 'recent'
+> {
   ages: readonly PlayAge[]
   length: number
   /** Stufe innerhalb des Alters (0–2) */
@@ -96,16 +111,19 @@ export function useRound<T>({
   ages,
   length,
   make,
+  taskKey = JSON.stringify,
   rules = DEFAULT_RULES,
 }: RoundOptions<T>): Round<T> {
   const timers = useTimers()
   const [state, setState] = useState<State<T>>(() => {
     const age = initialAge(ages, filterAge(), loadAge())
+    const task = make(age, START.step)
     return {
       age,
       adapt: START,
       index: 0,
-      task: make(age, START.step),
+      task,
+      recent: [taskKey(task)],
       phase: 'play',
       help: 0,
       taskMisses: 0,
@@ -123,9 +141,14 @@ export function useRound<T>({
   const fresh = useCallback(
     (s: State<T>, patch: Partial<State<T>>): State<T> => {
       const next = { ...s, ...patch }
+      let task = make(next.age, next.adapt.step)
+      for (let i = 1; i < MAX_TRIES && s.recent.includes(taskKey(task)); i++) {
+        task = make(next.age, next.adapt.step)
+      }
       return {
         ...next,
-        task: make(next.age, next.adapt.step),
+        task,
+        recent: [...s.recent, taskKey(task)].slice(-AVOID_RECENT),
         phase: 'play',
         help: 0,
         taskMisses: 0,
@@ -133,7 +156,7 @@ export function useRound<T>({
         tick: s.tick + 1,
       }
     },
-    [make],
+    [make, taskKey],
   )
 
   const setAge = useCallback(
