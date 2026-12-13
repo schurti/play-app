@@ -1,0 +1,169 @@
+.board {
+  --cell: calc(100% / var(--n));
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  grid-template-rows: repeat(var(--n), 1fr);
+  width: min(100%, calc(var(--n) * 64px));
+  aspect-ratio: 1;
+  margin: 0 auto;
+  padding: 0;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--tint, var(--bg));
+  box-shadow: inset 0 0 0 2px var(--tint-edge, var(--edge));
+}
+.cell {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px var(--tint-edge, var(--edge));
+  line-height: 0;
+}
+.cell img,
+.cell > span {
+  width: 70%;
+  height: auto;
+}
+.cell:nth-child(2n) {
+  background: color-mix(in srgb, var(--surface) 35%, transparent);
+}
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c, var(--ink));
+  opacity: 0.55;
+}
+.robot {
+  position: absolute;
+  width: var(--cell);
+  height: var(--cell);
+  display: grid;
+  place-items: center;
+  line-height: 0;
+  transition:
+    left 0.3s ease-in-out,
+    top 0.3s ease-in-out;
+  pointer-events: none;
+}
+.robot img,
+.robot > span {
+  width: 75%;
+  height: auto;
+}
+.bump {
+  animation: shake 0.4s;
+}
+@keyframes shake {
+  20%,
+  60% {
+    translate: -5px 0;
+  }
+  40%,
+  80% {
+    translate: 5px 0;
+  }
+}
+.program {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: var(--r-md);
+  background: var(--tint, var(--bg));
+  box-shadow: inset 0 0 0 2px var(--tint-edge, var(--edge));
+}
+.empty {
+  color: var(--muted);
+  font-size: 14px;
+}
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  min-width: 36px;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 22px;
+  font-weight: 900;
+  background: var(--surface);
+  box-shadow: 0 2px 0 var(--tint-edge, var(--edge));
+}
+.chip small {
+  font-size: 13px;
+}
+.chip.on {
+  background: var(--c, var(--ink));
+  color: #fff;
+}
+.limit {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+/* Steuerkreuz */
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(3, 52px);
+  gap: 4px;
+}
+.arrow {
+  font-size: 26px;
+  padding: 0;
+}
+.arrow:disabled,
+.side button:disabled {
+  opacity: 0.45;
+}
+.up {
+  grid-area: 1 / 2;
+}
+.left {
+  grid-area: 2 / 1;
+}
+.right {
+  grid-area: 2 / 3;
+}
+.down {
+  grid-area: 3 / 2;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+.times {
+  display: flex;
+  gap: 6px;
+}
+.times button {
+  flex: 1;
+}
+.times button[aria-pressed='true'] {
+  background: var(--c, var(--ink));
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .robot {
+    transition: none;
+  }
+  .bump {
+    animation: none;
+  }
+}

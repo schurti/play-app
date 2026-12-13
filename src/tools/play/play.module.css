@@ -1,0 +1,107 @@
+.play {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* Fortschritt, Vorlesen und Tipp in einer Zeile */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bar button:disabled {
+  opacity: 0.45;
+}
+.dots {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dots li {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--tint, var(--bg));
+  box-shadow: inset 0 0 0 2px var(--tint-edge, var(--edge));
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.dots li.now {
+  box-shadow: inset 0 0 0 3px var(--c, var(--ink));
+}
+.dots li.done {
+  background: var(--c, var(--ink));
+  box-shadow: none;
+  transform: scale(1.1);
+}
+.feedback {
+  min-height: 30px;
+  font-size: 22px;
+  font-weight: 900;
+}
+.yay,
+.retry {
+  display: inline-block;
+  animation: pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.yay {
+  color: var(--mint-ink);
+}
+.retry {
+  color: var(--hint-ink);
+  font-size: 18px;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+.end {
+  padding: 8px 0;
+}
+.stars {
+  font-size: 26px;
+  letter-spacing: 2px;
+}
+.pause {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+/* Antwort-Knöpfe mit Zahlen */
+.options {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.option {
+  min-width: 64px;
+  font-size: 26px;
+  padding: 10px 14px;
+}
+.option:disabled {
+  opacity: 0.35;
+}
+.question {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 0;
+}
+.sub {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .yay,
+  .retry {
+    animation: none;
+  }
+}
