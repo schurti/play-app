@@ -1,5 +1,5 @@
 import { getGame } from '../games'
-import { gameUrl, shareGame, shareText } from './share'
+import { gameUrl, shareGame, shareImage, shareText } from './share'
 
 const game = getGame('farben')!
 
@@ -53,5 +53,42 @@ describe('shareGame', () => {
   it('meldet, wenn gar nichts geht', async () => {
     vi.stubGlobal('navigator', {})
     expect(await shareGame(game)).toBe('failed')
+  })
+})
+
+describe('shareImage', () => {
+  const blob = new Blob(['bild'], { type: 'image/png' })
+
+  it('teilt das Bild als Datei, wenn das Gerät es kann', async () => {
+    const share = vi.fn(() => Promise.resolve())
+    vi.stubGlobal('navigator', { canShare: () => true, share })
+    expect(await shareImage(blob, 'maltafel.png', 'Mal-Tafel')).toBe('shared')
+    const [data] = share.mock.calls[0] as unknown as [ShareData]
+    expect(data.title).toBe('Mal-Tafel')
+    expect(data.files?.[0].name).toBe('maltafel.png')
+  })
+
+  it('meldet Abbrechen', async () => {
+    const share = vi.fn(() =>
+      Promise.reject(new DOMException('weg', 'AbortError')),
+    )
+    vi.stubGlobal('navigator', { canShare: () => true, share })
+    expect(await shareImage(blob, 'a.png', 'A')).toBe('cancelled')
+  })
+
+  it('lädt das Bild sonst herunter', async () => {
+    vi.stubGlobal('navigator', {})
+    const createObjectURL = vi.fn(() => 'blob:bild')
+    vi.stubGlobal('URL', { ...URL, createObjectURL, revokeObjectURL: vi.fn() })
+    const click = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(function (this: HTMLAnchorElement) {
+        expect(this.download).toBe('a.png')
+        expect(this.getAttribute('href')).toBe('blob:bild')
+      })
+    expect(await shareImage(blob, 'a.png', 'A')).toBe('saved')
+    expect(click).toHaveBeenCalledTimes(1)
+    expect(document.querySelector('a[download]')).toBeNull()
+    click.mockRestore()
   })
 })
