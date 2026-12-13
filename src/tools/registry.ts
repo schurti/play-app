@@ -25,6 +25,9 @@ import RobotTool from './robot/RobotTool'
 import SoundTool from './sound/SoundTool'
 import SyllableTool from './syllable/SyllableTool'
 import PatternTool from './pattern/PatternTool'
+import ScaleTool from './scale/ScaleTool'
+import ShopTool from './shop/ShopTool'
+import ClockTool from './clock/ClockTool'
 
 /** Alle Werkzeuge statisch gebündelt (offline-sicher); ein fehlendes Werkzeug ist ein Typfehler. */
 export const TOOLS: Record<ToolId, ComponentType<ToolProps>> = {
@@ -52,4 +55,7 @@ export const TOOLS: Record<ToolId, ComponentType<ToolProps>> = {
   sound: SoundTool,
   syllable: SyllableTool,
   pattern: PatternTool,
+  scale: ScaleTool,
+  shop: ShopTool,
+  clock: ClockTool,
 }

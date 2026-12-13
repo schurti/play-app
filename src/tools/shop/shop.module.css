@@ -1,0 +1,163 @@
+/* Münze: rund, silbern, der Fünfräppler golden */
+.coin {
+  display: inline-grid;
+  place-content: center;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  font-size: calc(var(--d) * 0.42);
+  font-weight: 900;
+  line-height: 0.95;
+  color: #4a4f57;
+  background: radial-gradient(circle at 35% 30%, #fbfcfd, #c9cdd3 60%, #a9afb7);
+  box-shadow:
+    inset 0 0 0 3px #b4bac2,
+    inset 0 0 0 5px #e6e9ed,
+    0 2px 0 #8d939b;
+}
+.coin small {
+  font-size: 0.42em;
+  font-weight: 800;
+}
+.coin.gold {
+  color: #6b4e12;
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #e0b44a 60%, #c4962e);
+  box-shadow:
+    inset 0 0 0 3px #c89b35,
+    inset 0 0 0 5px #f3d98a,
+    0 2px 0 #9a7424;
+}
+/* 10er-Note: gelb */
+.note {
+  display: inline-grid;
+  place-content: center;
+  width: 92px;
+  height: 52px;
+  border-radius: 6px;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  color: #5c4708;
+  background: linear-gradient(135deg, #ffe680, #f2c230);
+  box-shadow: 0 2px 0 #b8901a;
+}
+.note small {
+  font-size: 11px;
+  font-weight: 800;
+}
+.piece {
+  border: 0;
+  background: none;
+  padding: 3px;
+  line-height: 0;
+  border-radius: 50%;
+}
+.piece:active:not(:disabled) {
+  transform: translateY(2px);
+}
+.piece.found {
+  opacity: 0.25;
+}
+.piece.hint {
+  animation: wiggle 0.8s ease-in-out infinite;
+}
+.shake {
+  animation: shake 0.4s;
+}
+.target {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+}
+.pile,
+.wallet,
+.counter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: var(--r-lg);
+  background: var(--tint, var(--bg));
+}
+/* Ladentisch aus Holz */
+.counter {
+  position: relative;
+  min-height: 76px;
+  background: color-mix(in srgb, var(--butter) 55%, var(--surface));
+  box-shadow: inset 0 -5px 0 var(--butter-edge);
+}
+.empty {
+  color: var(--muted);
+  font-size: 14px;
+}
+.sum {
+  flex-basis: 100%;
+  font-size: 20px;
+  color: var(--c, var(--ink));
+}
+.wallet {
+  gap: 14px;
+}
+/* Ware mit Preisschild */
+.goods {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.tag {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 2px var(--line),
+    0 3px 0 var(--edge);
+  rotate: -4deg;
+}
+.deal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+}
+.paid {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.amount {
+  font-size: 20px;
+}
+@keyframes wiggle {
+  25% {
+    rotate: -12deg;
+  }
+  75% {
+    rotate: 12deg;
+  }
+}
+@keyframes shake {
+  20%,
+  60% {
+    translate: -5px 0;
+  }
+  40%,
+  80% {
+    translate: 5px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece.hint,
+  .shake {
+    animation: none;
+  }
+  .piece.hint {
+    outline: 3px solid var(--c, var(--ink));
+  }
+}
