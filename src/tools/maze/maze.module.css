@@ -1,0 +1,128 @@
+.board {
+  --wall: 5px solid var(--c, var(--ink));
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+  width: min(320px, 86vw, calc(var(--cols) * 96px));
+  aspect-ratio: var(--cols) / var(--rows);
+  margin: 0 auto;
+  border: var(--wall);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  line-height: 0;
+  background: transparent;
+  /* Mauern liegen halb in jedem der beiden Felder */
+  --half: 2.5px solid var(--c, var(--ink));
+}
+.cell:disabled {
+  opacity: 1;
+}
+.cell img {
+  width: 62%;
+  height: auto;
+}
+.wallUp {
+  border-top: var(--half);
+}
+.wallRight {
+  border-right: var(--half);
+}
+.wallDown {
+  border-bottom: var(--half);
+}
+.wallLeft {
+  border-left: var(--half);
+}
+/* Hecke: nicht begehbar */
+.hedge {
+  background:
+    radial-gradient(circle at 30% 30%, #7bc26a 0 22%, transparent 23%),
+    radial-gradient(circle at 70% 65%, #7bc26a 0 25%, transparent 26%), #5aa64c;
+  border: 0;
+}
+.trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.trail polyline {
+  fill: none;
+  stroke: var(--c, var(--ink));
+  stroke-opacity: 0.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 14px;
+}
+.mouse {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(100% / var(--cols));
+  height: calc(100% / var(--rows));
+  pointer-events: none;
+  line-height: 0;
+  transition:
+    left 0.12s,
+    top 0.12s;
+}
+.mouse img {
+  width: 64%;
+  height: auto;
+}
+.home {
+  animation: hop 0.5s 2;
+}
+.goal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.goal img {
+  width: 62%;
+  height: auto;
+}
+.door {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+}
+.dot {
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c, var(--ink));
+  opacity: 0.45;
+}
+@keyframes hop {
+  50% {
+    translate: 0 -12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mouse {
+    transition: none;
+  }
+  .home {
+    animation: none;
+  }
+}
