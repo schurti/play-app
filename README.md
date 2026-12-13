@@ -7,8 +7,9 @@ Spiele-App für Kinder (Vite, React, TypeScript).
 1. Eine bestehende Datei aus `src/games/<kategorie>/` kopieren und umbenennen.
 2. `id` gleich dem Dateinamen (ohne `.ts`) setzen. IDs nie ändern, sonst geht der Fortschritt verloren.
 3. `order` wählen (10er-Schritte, so lässt sich dazwischen einfügen).
-4. Neues Material zuerst in `src/games/items.ts` ergänzen.
-5. `pnpm test` ausführen.
+4. Neues Material zuerst in `src/games/items.ts` und `src/games/itemGroups.ts` ergänzen.
+5. In `src/games/games.test.ts` die Gesamtzahl und die Anzahl der Kategorie erhöhen.
+6. `pnpm test` ausführen.
 
 ## Entwickeln / Testen / Bauen / Deployen
 
@@ -16,13 +17,14 @@ Spiele-App für Kinder (Vite, React, TypeScript).
 pnpm install
 pnpm dev        # Dev-Server unter http://localhost:5173/
 pnpm lint       # ESLint
+pnpm format:check  # Prettier
 pnpm test       # Vitest (Unit- und Komponententests)
 pnpm e2e        # Playwright (baut die App und startet pnpm preview auf Port 4173)
 pnpm build      # tsc, Vite-Build, Kopie dist/index.html -> dist/404.html
 ```
 
 Für `pnpm e2e` muss einmalig Chromium installiert werden: `pnpm exec playwright install chromium`.
-Die E2E-Tests laufen bewusst nicht in der CI (Browser-Installation ist langsam); `pnpm lint`, `pnpm test` und `pnpm build` schon.
+Die E2E-Tests laufen bewusst nicht in der CI (Browser-Installation ist langsam); `pnpm format:check`, `pnpm lint`, `pnpm test` und `pnpm build` schon.
 
 PWA-Icons werden aus `assets/icon.svg` erzeugt (3D-Teddybär aus Fluent Emoji auf Creme): `pnpm generate-pwa-assets` legt die PNGs und das Favicon in `public/` ab (eingecheckt).
 

@@ -1,4 +1,4 @@
-/* Web Audio und Sprachausgabe (aus legacy/index.html). Ohne Browser-Support: No-ops. */
+/* Web Audio und Sprachausgabe. Ohne Browser-Support: No-ops. */
 
 let ac: AudioContext | null = null
 
