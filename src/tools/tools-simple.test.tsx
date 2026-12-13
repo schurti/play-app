@@ -8,6 +8,7 @@ import { YOGA } from './yoga/poses'
 import { FIGURES } from './yoga/figures'
 import { TREASURE } from './treasure/riddles'
 import { EXPLAIN } from './explain/cards'
+import { FACT_ANIMALS } from './animalfacts/facts'
 import type { ToolId } from './ids'
 import { TOOLS } from './registry'
 import type { ToolProps } from './ToolProps'
@@ -232,6 +233,44 @@ describe('einfache Werkzeuge', () => {
     expect(TREASURE).toHaveLength(17)
     expect(
       screen.getByRole('button', { name: '🔄 Neue Hinweise' }),
+    ).toBeInTheDocument()
+  })
+  it('animalfacts deckt Hinweise einzeln auf und löst auf', async () => {
+    await renderTool('animalfacts')
+    const animal = shuffleFirst(
+      FACT_ANIMALS.filter((a) => a.level === 'leicht'),
+    )
+    expect(await screen.findByText(animal.facts[0])).toBeInTheDocument()
+    expect(screen.queryByText(animal.facts[1])).not.toBeInTheDocument()
+    expect(screen.getByText('Hinweis 1 von 5')).toBeInTheDocument()
+    expect(screen.getByLabelText('5 Sterne')).toBeInTheDocument()
+
+    const more = screen.getByRole('button', { name: '💡 Nächster Hinweis' })
+    for (let i = 0; i < 4; i++) await userEvent.click(more)
+    expect(screen.getByText('Hinweis 5 von 5')).toBeInTheDocument()
+    expect(screen.getByLabelText('1 Sterne')).toBeInTheDocument()
+    expect(more).not.toBeInTheDocument()
+    expect(screen.queryByText(animal.name)).not.toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: '🙈 Auflösen' }))
+    expect(screen.getByText(animal.name)).toBeInTheDocument()
+    expect(screen.getByText(animal.group)).toBeInTheDocument()
+    expect(screen.getAllByRole('listitem')).toHaveLength(5)
+
+    await userEvent.click(
+      screen.getByRole('button', { name: '🔄 Nächstes Tier' }),
+    )
+    expect(screen.queryByText(animal.name)).not.toBeInTheDocument()
+    expect(screen.getByText('Hinweis 1 von 5')).toBeInTheDocument()
+    expect(screen.getAllByRole('listitem')).toHaveLength(1)
+
+    const profi = screen.getByRole('button', { name: '🦉 Für Profis' })
+    await userEvent.click(profi)
+    expect(profi).toHaveAttribute('aria-pressed', 'true')
+    expect(
+      screen.getByText(
+        shuffleFirst(FACT_ANIMALS.filter((a) => a.level === 'schwer')).facts[0],
+      ),
     ).toBeInTheDocument()
   })
 })

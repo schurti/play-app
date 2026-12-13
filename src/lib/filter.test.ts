@@ -56,7 +56,7 @@ describe('matchGame', () => {
   })
   it('Mitspieler', () => {
     expect(count({ who: 'allein' })).toBe(526)
-    expect(count({ who: 'gruppe' })).toBe(680)
+    expect(count({ who: 'gruppe' })).toBe(681)
   })
   it('Ort: „beides“ zählt für drinnen und draussen', () => {
     expect(matchGame(g('stabfangen'), f({ place: 'drinnen' }))).toBe(true)
@@ -69,7 +69,7 @@ describe('matchGame', () => {
     )
   })
   it('Stimmung ruhig / wild', () => {
-    expect(count({ mood: 'ruhig' })).toBe(314)
+    expect(count({ mood: 'ruhig' })).toBe(315)
     expect(matchGame(g('lava'), f({ mood: 'wild' }))).toBe(true)
     expect(matchGame(g('kim'), f({ mood: 'wild' }))).toBe(false)
   })

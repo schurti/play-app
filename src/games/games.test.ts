@@ -9,9 +9,9 @@ const gameFiles = Object.entries(files).filter(
 )
 
 describe('Spiele', () => {
-  it('hat 1126 Spiele', () => {
-    expect(GAMES).toHaveLength(1126)
-    expect(gameFiles).toHaveLength(1126)
+  it('hat 1127 Spiele', () => {
+    expect(GAMES).toHaveLength(1127)
+    expect(gameFiles).toHaveLength(1127)
   })
 
   it('hat die erwarteten Anzahlen je Kategorie', () => {
@@ -33,7 +33,7 @@ describe('Spiele', () => {
       basteln: 81,
       kochen: 51,
       musik: 49,
-      forschen: 71,
+      forschen: 72,
       haushalt: 38,
       karten: 32,
       party: 42,
