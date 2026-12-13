@@ -30,6 +30,12 @@ export const TOOL_IDS = [
   'spot',
   'puzzle',
   'sudoku',
+  'maze',
+  'kim',
+  'pipes',
+  'figure',
+  'parking',
+  'houses',
 ] as const
 
 export type ToolId = (typeof TOOL_IDS)[number]

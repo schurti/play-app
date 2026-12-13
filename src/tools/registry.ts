@@ -32,6 +32,12 @@ import ShadowTool from './shadow/ShadowTool'
 import SpotTool from './spot/SpotTool'
 import PuzzleTool from './puzzle/PuzzleTool'
 import SudokuTool from './sudoku/SudokuTool'
+import MazeTool from './maze/MazeTool'
+import KimTool from './kim/KimTool'
+import PipeTool from './pipes/PipeTool'
+import FigureTool from './figure/FigureTool'
+import ParkTool from './parking/ParkTool'
+import HouseTool from './houses/HouseTool'
 
 /** Alle Werkzeuge statisch gebündelt (offline-sicher); ein fehlendes Werkzeug ist ein Typfehler. */
 export const TOOLS: Record<ToolId, ComponentType<ToolProps>> = {
@@ -66,4 +72,10 @@ export const TOOLS: Record<ToolId, ComponentType<ToolProps>> = {
   spot: SpotTool,
   puzzle: PuzzleTool,
   sudoku: SudokuTool,
+  maze: MazeTool,
+  kim: KimTool,
+  pipes: PipeTool,
+  figure: FigureTool,
+  parking: ParkTool,
+  houses: HouseTool,
 }

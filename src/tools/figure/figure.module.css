@@ -1,0 +1,95 @@
+.board {
+  /* Umriss: in hellem und dunklem Modus gut sichtbar */
+  --shade: color-mix(in srgb, var(--ink) 22%, var(--surface));
+  --shade-ready: color-mix(in srgb, var(--c, var(--ink)) 35%, var(--shade));
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+  touch-action: none;
+}
+.slot {
+  fill: var(--shade);
+  /* Ohne Linien: Nähte im Umriss unsichtbar machen */
+  stroke: var(--shade);
+  stroke-width: 0.03;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+.lines .slot {
+  stroke: var(--surface);
+  stroke-width: 0.08;
+}
+.filled {
+  fill: var(--fill);
+  stroke: var(--fill);
+  animation: pop 0.3s ease-out;
+}
+.lines .filled {
+  stroke: var(--surface);
+}
+.ready:not(.filled) {
+  fill: var(--shade-ready);
+  stroke: var(--shade-ready);
+}
+.lines .ready:not(.filled) {
+  stroke: var(--surface);
+}
+.fit {
+  animation: pulse 0.9s ease-in-out infinite;
+}
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+}
+.piece {
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 8px;
+  line-height: 0;
+  border-radius: var(--r-md);
+  background: var(--tint, var(--bg));
+  box-shadow: 0 3px 0 var(--tint-edge, var(--edge));
+  touch-action: none;
+}
+.piece:disabled {
+  opacity: 0.5;
+}
+.piece svg {
+  transition: none;
+}
+.selected {
+  box-shadow: inset 0 0 0 4px var(--c, var(--ink));
+}
+.shake {
+  animation: shake 0.4s;
+}
+@keyframes pop {
+  from {
+    opacity: 0.3;
+  }
+}
+@keyframes pulse {
+  50% {
+    fill: var(--c, var(--ink));
+  }
+}
+@keyframes shake {
+  25% {
+    translate: -6px 0;
+  }
+  75% {
+    translate: 6px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .filled,
+  .fit,
+  .shake {
+    animation: none;
+  }
+}

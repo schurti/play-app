@@ -1,0 +1,109 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.board {
+  position: relative;
+  width: min(300px, 76vw);
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 calc(100% / var(--size) - 1px),
+      rgb(255 255 255 / 0.12) calc(100% / var(--size) - 1px)
+        calc(100% / var(--size))
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(100% / var(--size) - 1px),
+      rgb(255 255 255 / 0.12) calc(100% / var(--size) - 1px)
+        calc(100% / var(--size))
+    ),
+    #5b6670;
+  box-shadow: 0 0 0 6px #3e474f;
+  touch-action: none;
+  user-select: none;
+}
+/* Lücke im Rand: hier geht es hinaus */
+.exit {
+  position: absolute;
+  right: -6px;
+  width: 6px;
+  height: calc(100% / var(--size));
+  background: #5b6670;
+}
+.arrow {
+  position: absolute;
+  right: -34px;
+  translate: 0 -50%;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--c, var(--ink));
+  animation: nudge 1.2s ease-in-out infinite;
+}
+.car {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 3px solid #5b6670;
+  padding: 0;
+  border-radius: 14px;
+  line-height: 0;
+  box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.18);
+  transition:
+    left 0.18s ease-out,
+    top 0.18s ease-out;
+  touch-action: none;
+}
+.car:disabled {
+  opacity: 1;
+}
+.car img {
+  width: min(40px, 70%);
+  height: auto;
+}
+.held {
+  transition: none;
+  z-index: 2;
+  filter: brightness(1.08);
+}
+.down {
+  rotate: 90deg;
+  line-height: 0;
+}
+.hint {
+  animation: pulse 0.9s ease-in-out infinite;
+}
+/* Das rote Auto fährt hinaus */
+.away {
+  translate: 260% 0;
+  opacity: 0;
+  transition:
+    translate 0.8s ease-in,
+    opacity 0.8s ease-in 0.3s;
+}
+@keyframes nudge {
+  50% {
+    translate: 6px -50%;
+  }
+}
+@keyframes pulse {
+  50% {
+    box-shadow:
+      inset 0 -5px 0 rgb(0 0 0 / 0.18),
+      0 0 0 5px var(--c, var(--ink));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .hint {
+    animation: none;
+  }
+  .car,
+  .away {
+    transition: none;
+  }
+}
