@@ -46,7 +46,7 @@ describe('matchGame', () => {
     expect(matchGame(g('kniereiter'), f({ age: 4 }))).toBe(true)
     expect(matchGame(g('kniereiter'), f({ age: 5 }))).toBe(false)
     expect(matchGame(g('farben'), f({ age: 1 }))).toBe(false)
-    expect(count({ age: 2 })).toBe(71)
+    expect(count({ age: 2 })).toBe(74)
     expect(count({ age: 6 })).toBe(GAMES.length - 33)
   })
   it('Dauer', () => {
@@ -55,7 +55,7 @@ describe('matchGame', () => {
     expect(matchGame(g('farben'), f({ dur: 99 }))).toBe(false)
   })
   it('Mitspieler', () => {
-    expect(count({ who: 'allein' })).toBe(535)
+    expect(count({ who: 'allein' })).toBe(538)
     expect(count({ who: 'gruppe' })).toBe(681)
   })
   it('Ort: „beides“ zählt für drinnen und draussen', () => {
@@ -69,14 +69,14 @@ describe('matchGame', () => {
     )
   })
   it('Stimmung ruhig / wild', () => {
-    expect(count({ mood: 'ruhig' })).toBe(323)
+    expect(count({ mood: 'ruhig' })).toBe(326)
     expect(matchGame(g('lava'), f({ mood: 'wild' }))).toBe(true)
     expect(matchGame(g('kim'), f({ mood: 'wild' }))).toBe(false)
   })
   it('Sofort: ohne Material und höchstens 10 Minuten', () => {
     expect(matchGame(g('farben'), f({ sofort: true }))).toBe(true)
     expect(matchGame(g('kim'), f({ sofort: true }))).toBe(false)
-    expect(count({ sofort: true })).toBe(172)
+    expect(count({ sofort: true })).toBe(175)
   })
   it('Mit App und Stift & Papier', () => {
     expect(count({ app: true })).toBe(GAMES.filter((x) => x.tool).length)

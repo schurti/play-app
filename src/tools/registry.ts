@@ -28,6 +28,9 @@ import PatternTool from './pattern/PatternTool'
 import ScaleTool from './scale/ScaleTool'
 import ShopTool from './shop/ShopTool'
 import ClockTool from './clock/ClockTool'
+import ShadowTool from './shadow/ShadowTool'
+import SpotTool from './spot/SpotTool'
+import PuzzleTool from './puzzle/PuzzleTool'
 
 /** Alle Werkzeuge statisch gebündelt (offline-sicher); ein fehlendes Werkzeug ist ein Typfehler. */
 export const TOOLS: Record<ToolId, ComponentType<ToolProps>> = {
@@ -58,4 +61,7 @@ export const TOOLS: Record<ToolId, ComponentType<ToolProps>> = {
   scale: ScaleTool,
   shop: ShopTool,
   clock: ClockTool,
+  shadow: ShadowTool,
+  spot: SpotTool,
+  puzzle: PuzzleTool,
 }

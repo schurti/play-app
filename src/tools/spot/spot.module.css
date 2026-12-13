@@ -1,0 +1,78 @@
+/* Ein Bild: Felder im Raster, ohne sichtbare Linien */
+.picture {
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border-radius: var(--r-lg);
+  background: var(--tint, var(--bg));
+  box-shadow: inset 0 0 0 3px var(--tint-edge, var(--edge));
+}
+.model {
+  background: color-mix(in srgb, var(--tint, var(--bg)) 70%, var(--surface));
+}
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 58px;
+  border: 0;
+  padding: 0;
+  border-radius: 12px;
+  background: none;
+}
+button.cell:active {
+  background: color-mix(in srgb, var(--c, var(--ink)) 10%, transparent);
+}
+.thing {
+  line-height: 0;
+  transition: scale 0.2s;
+}
+.thing.small {
+  scale: 0.55;
+}
+/* Gefunden: ein Kreis um den Unterschied, in beiden Bildern */
+.ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 4px solid var(--c, var(--ink));
+  animation: draw 0.35s ease-out;
+  pointer-events: none;
+}
+.hint {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.shake {
+  animation: shake 0.4s;
+}
+@keyframes draw {
+  from {
+    scale: 1.6;
+    opacity: 0;
+  }
+}
+@keyframes pulse {
+  50% {
+    background: color-mix(in srgb, var(--c, var(--ink)) 22%, transparent);
+  }
+}
+@keyframes shake {
+  20%,
+  60% {
+    translate: -5px 0;
+  }
+  40%,
+  80% {
+    translate: 5px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .shake {
+    animation: none;
+  }
+  .hint {
+    animation: none;
+    background: color-mix(in srgb, var(--c, var(--ink)) 22%, transparent);
+  }
+}
