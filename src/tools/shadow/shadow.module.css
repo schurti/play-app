@@ -1,0 +1,73 @@
+.target {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  border-radius: var(--r-lg);
+  background: radial-gradient(
+    circle at 50% 40%,
+    var(--surface),
+    var(--tint, var(--bg)) 70%
+  );
+}
+.options {
+  display: grid;
+  gap: 10px;
+}
+.option {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: var(--r-md);
+  padding: 8px;
+  background: var(--tint, var(--bg));
+  box-shadow: 0 4px 0 var(--tint-edge, var(--edge));
+}
+.option:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--tint-edge, var(--edge));
+}
+.option:disabled {
+  opacity: 0.3;
+}
+.option.right {
+  opacity: 1;
+  background: var(--mint);
+  box-shadow: 0 4px 0 var(--mint-ink);
+}
+/* Schatten: das Bild ganz dunkel, wahlweise gedreht */
+.shadow {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  filter: brightness(0);
+  opacity: 0.82;
+  transform: rotate(var(--turn, 0deg));
+  transition:
+    filter 0.5s,
+    opacity 0.5s,
+    transform 0.5s;
+}
+.shadow img {
+  width: 100%;
+  height: auto;
+}
+/* Richtig gewählt: der Schatten wird zum Bild und dreht sich zurück */
+.shadow.lit {
+  filter: none;
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-color-scheme: dark) {
+  .shadow {
+    filter: brightness(0) invert(0.15);
+  }
+  .shadow.lit {
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shadow {
+    transition: none;
+  }
+}

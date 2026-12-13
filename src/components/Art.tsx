@@ -1,6 +1,4 @@
-import { EMOJI_IMAGES } from '../lib/emojiImages'
-
-const BASE = `${import.meta.env.BASE_URL}img/emoji/`
+import { artUrl } from '../lib/artUrl'
 
 /**
  * Zeigt ein illustriertes Bild (Fluent Emoji 3D) für ein Emoji.
@@ -15,8 +13,8 @@ export default function Art({
   size: number
   className?: string
 }) {
-  const slug = EMOJI_IMAGES[emoji.replace(/️/g, '')]
-  if (!slug) {
+  const src = artUrl(emoji)
+  if (!src) {
     return (
       <span
         className={className}
@@ -30,7 +28,7 @@ export default function Art({
   return (
     <img
       className={className}
-      src={`${BASE}${slug}.webp`}
+      src={src}
       width={size}
       height={size}
       alt=""

@@ -1,0 +1,167 @@
+/* Zifferblatt */
+.face {
+  display: block;
+  width: min(230px, 70vw);
+  margin: 0 auto;
+}
+.rim {
+  fill: var(--surface);
+  stroke: var(--c, var(--ink));
+  stroke-width: 6;
+}
+.tick,
+.tickBig {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+.tickBig {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.num {
+  fill: var(--ink);
+  font-size: 19px;
+  font-weight: 900;
+  text-anchor: middle;
+}
+.hour,
+.minute {
+  stroke-linecap: round;
+  transform-origin: 100px 100px;
+  transition: transform 0.4s ease-out;
+}
+.hour {
+  stroke: var(--ink);
+  stroke-width: 9;
+}
+.minute {
+  stroke: var(--c, var(--ink));
+  stroke-width: 5;
+}
+.pin {
+  fill: var(--ink);
+}
+/* Tageszeiten */
+.moment {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.choices {
+  display: grid;
+  gap: 10px;
+}
+.choice,
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-radius: var(--r-md);
+  padding: 10px 4px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--tint, var(--bg));
+  box-shadow: 0 4px 0 var(--tint-edge, var(--edge));
+}
+.choice:disabled,
+.card:disabled {
+  opacity: 0.35;
+}
+.choice.right {
+  opacity: 1;
+  background: var(--mint);
+  box-shadow: 0 4px 0 var(--mint-ink);
+}
+/* Tagesablauf: Plätze oben, Bilder unten */
+.slots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.slots li {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--tint, var(--bg));
+  box-shadow: inset 0 0 0 2px var(--tint-edge, var(--edge));
+}
+.slots li.filled {
+  background: var(--mint);
+  box-shadow: none;
+}
+.slotNo {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--muted);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 10px;
+}
+.card {
+  font-size: 13px;
+  line-height: 1.15;
+}
+.card.used {
+  visibility: hidden;
+}
+.card.hint {
+  animation: wiggle 0.8s ease-in-out infinite;
+}
+.shake {
+  animation: shake 0.4s;
+}
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.answer {
+  font-size: 19px;
+  padding: 12px 8px;
+}
+.answer:disabled {
+  opacity: 0.35;
+}
+@keyframes wiggle {
+  25% {
+    rotate: -5deg;
+  }
+  75% {
+    rotate: 5deg;
+  }
+}
+@keyframes shake {
+  20%,
+  60% {
+    translate: -5px 0;
+  }
+  40%,
+  80% {
+    translate: 5px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hour,
+  .minute {
+    transition: none;
+  }
+  .card.hint,
+  .shake {
+    animation: none;
+  }
+  .card.hint {
+    outline: 3px solid var(--c, var(--ink));
+  }
+}
