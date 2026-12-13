@@ -1,0 +1,50 @@
+/* Aufgedeckte Hinweise als nummerierte Liste, der neueste hervorgehoben */
+.facts {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+.facts li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 12px;
+  border-radius: var(--r-md);
+  background: var(--tint, var(--bg));
+  line-height: 1.35;
+}
+.num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--muted);
+  background: var(--surface);
+}
+.current {
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px var(--c, var(--ink));
+  animation: pop 0.25s ease-out;
+}
+.current .num {
+  color: #fff;
+  background: var(--c, var(--ink));
+}
+@keyframes pop {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .current {
+    animation: none;
+  }
+}
