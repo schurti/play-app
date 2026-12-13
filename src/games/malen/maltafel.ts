@@ -13,6 +13,7 @@ export default defineGame({
   steps: [
     'Wähle eine Farbe und male mit dem Finger auf der Tafel.',
     'Mal-Idee: dein Lieblingstier, deine Familie oder ein Fantasie-Haus.',
+    'Oder wähle ein Ausmalbild. Mit 🦋 wird alles spiegelbildlich – wie ein Schmetterling.',
     'Danach das Gleiche auf Papier nachmalen!',
   ],
   learn:

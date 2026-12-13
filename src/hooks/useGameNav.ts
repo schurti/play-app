@@ -8,6 +8,8 @@ export interface GameNavState {
   list?: readonly string[]
   /** Durch Blättern erreicht, nicht direkt geöffnet. */
   stepped?: boolean
+  /** Mal-Tafel im Vollbild (eigener Eintrag, die Zurück-Taste schliesst es). */
+  drawFull?: boolean
 }
 
 export function gameNavState(state: unknown): GameNavState {

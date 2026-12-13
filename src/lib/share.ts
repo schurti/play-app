@@ -51,3 +51,44 @@ export async function shareGame(g: Game): Promise<ShareResult> {
     return 'failed'
   }
 }
+
+export type ImageShareResult = 'shared' | 'saved' | 'cancelled' | 'failed'
+
+/**
+ * Teilt ein Bild über das Teilen-Menü des Geräts (z. B. an Grosi);
+ * wo das nicht geht, wird es heruntergeladen.
+ */
+export async function shareImage(
+  blob: Blob,
+  name: string,
+  title: string,
+): Promise<ImageShareResult> {
+  const file = new File([blob], name, { type: blob.type || 'image/png' })
+  if (
+    typeof navigator.canShare === 'function' &&
+    navigator.canShare({ files: [file] })
+  ) {
+    try {
+      await navigator.share({ files: [file], title })
+      return 'shared'
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError')
+        return 'cancelled'
+      // sonst: herunterladen
+    }
+  }
+  try {
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = name
+    document.body.append(a)
+    a.click()
+    a.remove()
+    // Erst später freigeben, sonst bricht der Download in manchen Browsern ab.
+    setTimeout(() => URL.revokeObjectURL(url), 30_000)
+    return 'saved'
+  } catch {
+    return 'failed'
+  }
+}

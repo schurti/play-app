@@ -1,12 +1,38 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { createMemoryRouter, RouterProvider } from 'react-router'
+import { getGame } from '../../games'
+import { speak, tone } from '../../lib/audio'
+import { HOUSE_CORNERS } from '../../lib/draw'
 import DrawTool from './DrawTool'
 
-function setup() {
-  render(<DrawTool />)
+vi.mock('../../lib/audio', () => ({
+  tone: vi.fn(),
+  speak: vi.fn(),
+  stopSpeech: vi.fn(),
+}))
+
+/** Mal-Tafel eines Spiels, in einem Router (für das Vollbild). */
+function setup(id = 'maltafel') {
+  const game = getGame(id)!
+  const router = createMemoryRouter(
+    [{ path: '/', element: <DrawTool key={id} game={game} color="#123456" /> }],
+    { initialEntries: [`/?spiel=${id}`] },
+  )
+  const view = render(<RouterProvider router={router} />)
   const cv = screen.getByTestId('canvas') as HTMLCanvasElement
   const ctx = cv.getContext('2d')!
-  return { cv, ctx }
+  return { cv, ctx, router, ...view }
+}
+
+/** Tafel von 1000 × 1000 Pixeln: Bildschirm- und Papier-Koordinaten sind gleich. */
+function paperBoard() {
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+    width: 1000,
+    height: 1000,
+    left: 0,
+    top: 0,
+  } as DOMRect)
 }
 
 type Kind = 'touch' | 'pen' | 'mouse'
@@ -57,6 +83,9 @@ const pressed = (name: string) => btn(name).getAttribute('aria-pressed')
 afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
+  vi.mocked(tone).mockClear()
+  vi.mocked(speak).mockClear()
+  sessionStorage.clear()
 })
 
 describe('Mal-Tafel: Bedienung', () => {
@@ -228,5 +257,209 @@ describe('Mal-Tafel: Grössenänderung', () => {
     width = 500
     onResize()
     expect(arc).toHaveBeenCalledTimes(3)
+  })
+})
+
+describe('Mal-Tafel: Zeichnung bleibt erhalten', () => {
+  it('ist nach Schliessen und Öffnen wieder da, je Spiel', () => {
+    const first = setup()
+    stroke(first.cv)
+    first.unmount()
+    const again = setup()
+    expect(btn('Rückgängig')).toBeEnabled()
+    expect(btn('Neu')).toBeEnabled()
+    again.unmount()
+    setup('mondgesicht')
+    expect(btn('Neu')).toBeDisabled()
+  })
+
+  it('übersteht einen gesperrten Speicher', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('voll', 'QuotaExceededError')
+    })
+    const { cv } = setup()
+    expect(() => stroke(cv)).not.toThrow()
+    expect(btn('Neu')).toBeEnabled()
+  })
+})
+
+describe('Mal-Tafel: Vollbild', () => {
+  it('öffnet mit eigenem Verlaufseintrag; Zurück schliesst es', async () => {
+    const { cv, router } = setup()
+    stroke(cv)
+    await userEvent.click(btn('Vollbild'))
+    const full = screen.getByRole('dialog', { name: 'Mal-Tafel im Vollbild' })
+    expect(full.parentElement).toBe(document.body)
+    expect(screen.getAllByTestId('canvas')).toHaveLength(1)
+    // Die Zeichnung ist mitgekommen
+    expect(btn('Neu')).toBeEnabled()
+    await act(() => router.navigate(-1))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(btn('Vollbild')).toBeInTheDocument()
+  })
+
+  it('schliesst mit ✕ und Escape, ohne den Dialog dahinter zu schliessen', async () => {
+    const { router } = setup()
+    const sheetKeys = vi.fn()
+    document.addEventListener('keydown', (e) => {
+      if (!e.defaultPrevented) sheetKeys(e.key)
+    })
+    await userEvent.click(btn('Vollbild'))
+    await userEvent.keyboard('{ArrowRight}')
+    await userEvent.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(sheetKeys).not.toHaveBeenCalled()
+    expect(router.state.location.search).toBe('?spiel=maltafel')
+    await userEvent.click(btn('Vollbild'))
+    await userEvent.click(btn('Vollbild schliessen'))
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+})
+
+describe('Mal-Tafel: Teilen', () => {
+  it('geht erst mit einer Zeichnung und teilt ein PNG', async () => {
+    const share = vi.fn(() => Promise.resolve())
+    vi.stubGlobal('navigator', { ...navigator, canShare: () => true, share })
+    const { cv } = setup()
+    expect(btn('Bild teilen')).toBeDisabled()
+    stroke(cv)
+    await userEvent.click(btn('Bild teilen'))
+    await vi.waitFor(() => expect(share).toHaveBeenCalled())
+    const [data] = share.mock.calls[0] as unknown as [ShareData]
+    expect(data.files?.[0].name).toBe('maltafel.png')
+    expect(data.title).toBe('Mal-Tafel')
+  })
+})
+
+describe('Mal-Tafel: Ausmalbilder und Spiegeln', () => {
+  it('wählt ein Bild als neues Blatt; Rückgängig bringt das alte zurück', async () => {
+    const { cv } = setup()
+    expect(pressed('Leeres Blatt')).toBe('true')
+    stroke(cv)
+    await userEvent.click(btn('Fisch'))
+    expect(pressed('Fisch')).toBe('true')
+    expect(btn('Neu')).toBeDisabled()
+    await userEvent.click(btn('Rückgängig'))
+    expect(pressed('Leeres Blatt')).toBe('true')
+    expect(btn('Neu')).toBeEnabled()
+  })
+
+  it('zeichnet die Vorlage auf die Ebene über der Zeichnung', async () => {
+    paperBoard()
+    setup()
+    const overlay = document.querySelector('canvas[aria-hidden]')!
+    const octx = (overlay as HTMLCanvasElement).getContext('2d')!
+    const ellipse = vi.spyOn(octx, 'ellipse')
+    ellipse.mockClear()
+    await userEvent.click(btn('Fisch'))
+    expect(ellipse).toHaveBeenCalledWith(450, 500, 280, 180, 0, 0, Math.PI * 2)
+  })
+
+  it('malt beim Spiegeln jeden Strich doppelt', async () => {
+    paperBoard()
+    const { cv, ctx } = setup()
+    await userEvent.click(btn('Spiegeln'))
+    expect(pressed('Spiegeln')).toBe('true')
+    const moveTo = spy(ctx, 'moveTo')
+    down(cv, 1, 100, 100)
+    move(cv, 1, 200, 100)
+    expect(moveTo).toHaveBeenCalledTimes(2)
+  })
+
+  it('gibt es nur auf der Mal-Tafel', () => {
+    setup('dreigewinnt')
+    expect(screen.queryByRole('group', { name: 'Bilder' })).toBeNull()
+  })
+})
+
+describe('Drei in einer Reihe', () => {
+  it('liegt ein Gitter auf der Tafel, „Neu“ behält es', async () => {
+    paperBoard()
+    const { cv } = setup('dreigewinnt')
+    const overlay = document.querySelector(
+      'canvas[aria-hidden]',
+    ) as HTMLCanvasElement
+    const octx = overlay.getContext('2d')!
+    expect(vi.spyOn(octx, 'lineTo')).toHaveBeenCalledWith(360, 920)
+    const wipe = vi.spyOn(octx, 'clearRect')
+    wipe.mockClear()
+    stroke(cv)
+    await userEvent.click(btn('Neu'))
+    // Nur die Zeichnung ist weg, das Gitter bleibt liegen
+    expect(btn('Neu')).toBeDisabled()
+    expect(wipe).not.toHaveBeenCalled()
+  })
+})
+
+describe('Ohne Absetzen', () => {
+  it('ist nach dem ersten Strich fertig', () => {
+    const { cv, ctx } = setup('einlinienbild')
+    expect(screen.getByText(/in einem Zug/)).toBeInTheDocument()
+    down(cv, 1, 10, 10)
+    expect(screen.getByText(/Nicht loslassen/)).toBeInTheDocument()
+    move(cv, 1, 50, 50)
+    up(cv, 1)
+    expect(screen.getByText(/Fertig! Wer errät/)).toBeInTheDocument()
+    const arc = spy(ctx, 'arc')
+    down(cv, 2, 100, 100)
+    expect(arc).not.toHaveBeenCalled()
+  })
+
+  it('zählt blosses Antippen nicht', () => {
+    const { cv } = setup('einlinienbild')
+    down(cv, 1, 10, 10)
+    up(cv, 1)
+    expect(screen.getByText(/in einem Zug/)).toBeInTheDocument()
+    expect(btn('Neu')).toBeDisabled()
+  })
+})
+
+describe('Punkt, Punkt, Komma, Strich', () => {
+  it('liest zu jedem Strich den nächsten Teil des Verses vor', () => {
+    const { cv } = setup('mondgesicht')
+    for (let i = 0; i < 5; i++) stroke(cv, i + 1, 20 + i * 20)
+    expect(vi.mocked(speak).mock.calls.map(([w]) => w)).toEqual([
+      'Punkt',
+      'Punkt',
+      'Komma',
+      'Strich',
+      'fertig ist das Mondgesicht',
+    ])
+    expect(screen.getByText(/Ohren und Haare/)).toBeInTheDocument()
+    stroke(cv, 9)
+    expect(speak).toHaveBeenCalledTimes(5)
+  })
+})
+
+describe('Haus vom Nikolaus', () => {
+  /** Ein Strich durch die Ecken (0 unten links … 4 Dachspitze). */
+  function house(cv: Element, corners: number[], lift = true) {
+    const [first, ...rest] = corners.map((i) => HOUSE_CORNERS[i])
+    down(cv, 1, first[0], first[1])
+    for (const [x, y] of rest) move(cv, 1, x, y)
+    if (lift) up(cv, 1)
+  }
+
+  it('zählt Linien mit Silben und Tönen bis zum fertigen Haus', () => {
+    paperBoard()
+    const { cv } = setup('nikolaushaus')
+    expect(screen.getByText(/ohne abzusetzen/)).toBeInTheDocument()
+    house(cv, [0, 1, 2, 3], false)
+    expect(document.querySelectorAll('span[class*="on"]')).toHaveLength(3)
+    up(cv, 1)
+    expect(screen.getByText(/Abgesetzt!/)).toBeInTheDocument()
+    // Neuer Versuch auf frischem Blatt
+    house(cv, [0, 1, 2, 3, 0, 2, 4, 3, 1])
+    expect(
+      screen.getByText(/Das ist das Haus vom Nikolaus/),
+    ).toBeInTheDocument()
+    expect(tone).toHaveBeenCalled()
+  })
+
+  it('meldet eine doppelte Linie', () => {
+    paperBoard()
+    const { cv } = setup('nikolaushaus')
+    house(cv, [0, 1, 0], false)
+    expect(screen.getByText(/gibt es schon/)).toBeInTheDocument()
   })
 })
