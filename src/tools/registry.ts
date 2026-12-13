@@ -31,6 +31,7 @@ import ClockTool from './clock/ClockTool'
 import ShadowTool from './shadow/ShadowTool'
 import SpotTool from './spot/SpotTool'
 import PuzzleTool from './puzzle/PuzzleTool'
+import SudokuTool from './sudoku/SudokuTool'
 
 /** Alle Werkzeuge statisch gebündelt (offline-sicher); ein fehlendes Werkzeug ist ein Typfehler. */
 export const TOOLS: Record<ToolId, ComponentType<ToolProps>> = {
@@ -64,4 +65,5 @@ export const TOOLS: Record<ToolId, ComponentType<ToolProps>> = {
   shadow: ShadowTool,
   spot: SpotTool,
   puzzle: PuzzleTool,
+  sudoku: SudokuTool,
 }

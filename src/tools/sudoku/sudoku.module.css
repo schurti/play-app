@@ -1,0 +1,105 @@
+.grid {
+  display: grid;
+  gap: 4px;
+  width: min(300px, 82vw);
+  margin: 0 auto;
+  padding: 6px;
+  border-radius: var(--r-lg);
+  background: var(--tint-edge, var(--edge));
+}
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  border-radius: 10px;
+  line-height: 0;
+  background: var(--surface);
+}
+.cell img {
+  width: 72%;
+  height: auto;
+}
+/* Vorgegebene Felder: ruhig, nicht antippbar */
+.given {
+  background: color-mix(in srgb, var(--surface) 70%, var(--tint, var(--bg)));
+}
+.cell:disabled {
+  opacity: 1;
+}
+.hole {
+  box-shadow: inset 0 0 0 2px var(--tint-edge, var(--edge));
+}
+.filled {
+  background: var(--mint);
+  box-shadow: none;
+  animation: pop 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.selected {
+  box-shadow: inset 0 0 0 4px var(--c, var(--ink));
+}
+/* 4 × 4: breitere Lücke zwischen den 2 × 2-Blöcken */
+.blocks {
+  padding: 6px 12px 12px 6px;
+}
+.shiftX {
+  translate: 6px 0;
+}
+.shiftY {
+  translate: 0 6px;
+}
+.shiftX.shiftY {
+  translate: 6px 6px;
+}
+.flash {
+  animation: flash 0.9s;
+}
+.number {
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+}
+.palette {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.pick {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  padding: 0;
+  border-radius: var(--r-md);
+  line-height: 0;
+  background: var(--tint, var(--bg));
+  box-shadow: 0 4px 0 var(--tint-edge, var(--edge));
+}
+.pick:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--tint-edge, var(--edge));
+}
+.pick:disabled {
+  opacity: 0.3;
+}
+@keyframes pop {
+  from {
+    scale: 0.7;
+  }
+}
+@keyframes flash {
+  30%,
+  70% {
+    background: var(--peach);
+    box-shadow: inset 0 0 0 3px var(--coral);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .filled,
+  .flash {
+    animation: none;
+  }
+}
