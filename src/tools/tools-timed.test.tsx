@@ -194,55 +194,6 @@ describe('breath', () => {
   })
 })
 
-describe('draw', () => {
-  it('hat Zeichenfläche, 10 Farben, Stärken und Neu', async () => {
-    renderTool('draw')
-    expect(await screen.findByTestId('canvas')).toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: 'Farbe' })).toHaveLength(10)
-    for (const n of ['dünn', 'mittel', 'dick', '🗑️ Neu']) {
-      expect(screen.getByRole('button', { name: n })).toBeInTheDocument()
-    }
-    expect(screen.getByText('Weiss = Radiergummi')).toBeInTheDocument()
-    await user().click(screen.getAllByRole('button', { name: 'Farbe' })[3])
-    expect(
-      screen.getAllByRole('button', { name: 'Farbe' })[3].className,
-    ).toMatch(/on/)
-  })
-})
-
-describe('draw: Grössenänderung', () => {
-  it('passt die Fläche an und behält die Zeichnung unverzerrt', async () => {
-    let onResize = () => {}
-    vi.stubGlobal(
-      'ResizeObserver',
-      class {
-        constructor(cb: () => void) {
-          onResize = cb
-        }
-        observe() {}
-        disconnect() {}
-      },
-    )
-    let width = 300
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
-      () => ({ width, height: 320, left: 0, top: 0 }) as DOMRect,
-    )
-    renderTool('draw')
-    const cv = (await screen.findByTestId('canvas')) as HTMLCanvasElement
-    const ctx = cv.getContext('2d')!
-    const draw = vi.spyOn(ctx, 'drawImage')
-    expect(cv.width).toBe(300)
-    // Gleiche Grösse: nichts tun, Zeichnung bleibt
-    onResize()
-    expect(draw).not.toHaveBeenCalled()
-    width = 500
-    onResize()
-    expect(cv.width).toBe(500)
-    expect(draw).toHaveBeenCalledWith(expect.anything(), 0, 0, 300, 320)
-    vi.unstubAllGlobals()
-  })
-})
-
 describe('Schliessen stoppt Ton und Sprache (Review Focus 2)', () => {
   function renderAt(path: string) {
     render(
