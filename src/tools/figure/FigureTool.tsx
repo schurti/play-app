@@ -34,6 +34,7 @@ const COLORS = [
 /** Formen-Legen: Formen in einen Umriss legen, bis ein Bild entsteht. */
 export default function FigureTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 4,
     make: figureTask,

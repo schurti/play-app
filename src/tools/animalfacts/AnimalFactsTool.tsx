@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Art from '../../components/Art'
 import { speak, stopSpeech, tone } from '../../lib/audio'
-import { shuffle } from '../../lib/random'
+import { pickFresh } from '../../lib/session'
 import LevelPicker from '../LevelPicker'
 import t from '../tool.module.css'
 import s from './animalfacts.module.css'
@@ -19,18 +19,18 @@ const HINTS = 5
 
 interface Deck {
   level: Level
-  cards: FactAnimal[]
-  pos: number
+  animal: FactAnimal
 }
 
 const newDeck = (level: Level): Deck => ({
   level,
-  cards: shuffle(
+  animal: pickFresh(
+    'animalfacts',
     level === 'alle'
       ? FACT_ANIMALS
       : FACT_ANIMALS.filter((a) => a.level === level),
+    (a) => a.name,
   ),
-  pos: 0,
 })
 
 /** Wer nach n Hinweisen errät, bekommt 6 − n Sterne. */
@@ -38,13 +38,13 @@ const stars = (hints: number) => '⭐'.repeat(HINTS + 1 - hints)
 
 /**
  * Tier-Detektiv: Hinweise einzeln aufdecken, vom kniffligsten zum
- * offensichtlichsten. Gemischter Stapel ohne Wiederholung.
+ * offensichtlichsten. Kein Tier kommt in einer Session zweimal, bis alle dran waren.
  */
 export default function AnimalFactsTool() {
   const [deck, setDeck] = useState(() => newDeck('leicht'))
   const [hints, setHints] = useState(1)
   const [solved, setSolved] = useState(false)
-  const animal = deck.cards[deck.pos]
+  const animal = deck.animal
 
   useEffect(() => stopSpeech, [])
 
@@ -57,11 +57,7 @@ export default function AnimalFactsTool() {
 
   const next = () => {
     tone(880, 0.08)
-    restart(
-      deck.pos + 1 < deck.cards.length
-        ? { ...deck, pos: deck.pos + 1 }
-        : newDeck(deck.level),
-    )
+    restart(newDeck(deck.level))
   }
 
   const more = () => {

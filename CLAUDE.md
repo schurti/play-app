@@ -46,6 +46,7 @@ pnpm generate-pwa-assets          # Icons aus assets/icon.svg nach public/ (eing
 - Interaktive Komponenten im Spiel-Dialog (Würfel, Farben, Stopptanz, Zeichnen, Begriffskarten …). Ein Spiel bindet eines über `tool: '<id>'` ein.
 - Neues Werkzeug: ID in `src/tools/ids.ts` (`TOOL_IDS`) und Komponente in `src/tools/registry.ts` (`TOOLS`, `Record<ToolId, …>` – fehlt eines, ist es ein Typfehler). Alle Werkzeuge sind statisch gebündelt (offline). Props: `{ game, color }` (`ToolProps.ts`). `games.test.ts` verlangt, dass jedes Werkzeug von mindestens einem Spiel benutzt wird.
 - Werkzeuge werden mit `key={game.id}` gemountet. Timer immer über `useTimers()` (`src/hooks/useTimers.ts`) anlegen, damit beim Schliessen/Blättern sofort Ruhe ist (Musik, Sprachausgabe, Countdowns). Audio/Sprache über `src/lib/audio.ts`.
+- **Keine Wiederholungen pro Session:** Zufällige Aufgaben und Karten immer über `src/lib/session.ts` ziehen (`pickFresh`, `drawFresh`, bei erzeugten Aufgaben `makeFresh`), nicht direkt mit `pick`/`shuffle`. Das Gedächtnis gilt, solange die App offen ist, und überlebt Schliessen und Stufenwechsel. `useRound` macht das selbst (braucht `id: game.id` und einen passenden `taskKey`).
 - Das Werkzeug `term` wählt seinen Kartenstapel per Spiel-ID (`TERM_DECKS[game.id]` in `src/tools/term/decks.ts`); Begriffslisten liegen kompakt als Strings in `term/catalog/` („Emoji Wort | Hinweis“, geparst von `term/parse.ts`).
 
 ### Routing und Zustand in der URL

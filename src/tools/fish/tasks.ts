@@ -215,3 +215,17 @@ export function fishSay(task: FishTask): string {
       return `Ins Netz passen 10 Fische. ${task.a} sind schon drin. Wie viele fehlen noch?`
   }
 }
+
+/** Gleiche Aufgabe = dieselben Zahlen, egal wo die Fische schwimmen */
+export function fishKey(task: FishTask): string {
+  switch (task.kind) {
+    case 'catch':
+      return `catch ${task.target}`
+    case 'compare':
+      return `compare ${task.left.length}:${task.right.length}`
+    case 'flash':
+      return `flash ${task.count}`
+    case 'calc':
+      return `${task.a} ${task.op} ${task.b}`
+  }
+}

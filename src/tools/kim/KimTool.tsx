@@ -17,6 +17,7 @@ export const COVER_MS = 1600
 /** Was ist weg? Dinge anschauen, Augen zu, dann fehlt etwas. */
 export default function KimTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 5,
     make: kimTask,

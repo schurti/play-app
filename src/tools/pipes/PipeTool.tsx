@@ -26,6 +26,7 @@ import {
 /** Wasser-Leitung: Rohre drehen, bis das Wasser zur Blume fliesst. */
 export default function PipeTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 4,
     make: pipeTask,

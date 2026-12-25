@@ -49,6 +49,7 @@ const MAX_ON_COUNTER = 12
 /** Chäsladen: Münzen erkennen, passend bezahlen, Rückgeld rechnen. */
 export default function ShopTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 6,
     make: shopTask,

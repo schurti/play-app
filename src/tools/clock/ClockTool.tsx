@@ -26,6 +26,7 @@ import {
 /** Tages-Uhr: Tageszeiten, Tagesablauf und die Uhr lesen. */
 export default function ClockTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 6,
     make: clockTask,

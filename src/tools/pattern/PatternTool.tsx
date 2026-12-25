@@ -14,6 +14,7 @@ import {
   patternQuestion,
   patternSay,
   patternTask,
+  patternKey,
   type Item,
   type PatternTask,
 } from './tasks'
@@ -21,9 +22,11 @@ import {
 /** Muster-Kette: Muster erkennen und fortsetzen, ab 6 Jahren Zahlenreihen. */
 export default function PatternTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 6,
     make: patternTask,
+    taskKey: patternKey,
   })
   return (
     <PlayShell game={game} round={round} say={patternSay(round.task)}>

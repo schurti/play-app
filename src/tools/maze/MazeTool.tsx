@@ -21,6 +21,7 @@ import {
 /** Maus-Labyrinth: die Maus mit dem Finger zum Käse führen. */
 export default function MazeTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 4,
     make: mazeTask,

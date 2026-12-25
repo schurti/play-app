@@ -7,7 +7,7 @@ import {
   SZENE_WER,
   SZENE_WO,
 } from './catalog/alltag'
-import { MALEN_KNIFFLIG, MALEN_LEICHT } from './catalog/malen'
+import { MALEN_KNIFFLIG, MALEN_LEICHT, MALEN_MITTEL } from './catalog/malen'
 import { PANTO_LEICHT, PANTO_SCHWER } from './catalog/pantomime'
 import {
   GEFUEHLE,
@@ -75,7 +75,7 @@ const MALEN: readonly TermLevel[] = [
   {
     label: 'Mittel',
     note: 'Alles, was man zeichnen kann',
-    cards: EXPLAIN.bild,
+    cards: [...EXPLAIN.bild, ...MALEN_MITTEL],
   },
   { label: 'Knifflig', note: 'Kleine Szenen', cards: MALEN_KNIFFLIG },
 ]

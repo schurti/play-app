@@ -1,15 +1,9 @@
 import { useState } from 'react'
+import { drawFresh } from '../../lib/session'
 import t from '../tool.module.css'
-import { TREASURE, type Riddle } from './riddles'
+import { TREASURE } from './riddles'
 
-function draw(): Riddle[] {
-  const list = [...TREASURE]
-  for (let i = list.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[list[i], list[j]] = [list[j], list[i]]
-  }
-  return list.slice(0, 5)
-}
+const draw = () => drawFresh('treasure', TREASURE, 5, (r) => r.hint)
 
 export default function TreasureTool() {
   const [list, setList] = useState(draw)

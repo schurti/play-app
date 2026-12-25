@@ -22,6 +22,7 @@ import {
 /** Silben-Trommel: Wörter in Silben zerlegen und Silbenzahlen vergleichen. */
 export default function SyllableTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 6,
     make: syllableTask,

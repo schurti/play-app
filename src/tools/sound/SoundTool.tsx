@@ -18,6 +18,7 @@ import {
 /** Laut-Lok: Tierlaute, Anfangslaute, Buchstaben und Wörter legen. */
 export default function SoundTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 6,
     make: soundTask,

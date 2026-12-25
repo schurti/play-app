@@ -26,6 +26,7 @@ const QUIET_MS = 300
 /** Bilder-Puzzle: Teile an ihren Platz legen oder schieben. */
 export default function PuzzleTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 3,
     make: puzzleTask,

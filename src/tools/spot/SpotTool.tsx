@@ -12,6 +12,7 @@ import { spotKey, spotSay, spotTask, type Cell, type SpotTask } from './tasks'
 /** Unterschiede finden: zwei Bilder vergleichen. */
 export default function SpotTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 4,
     make: spotTask,

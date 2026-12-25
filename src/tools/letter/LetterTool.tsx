@@ -1,18 +1,20 @@
 import { useState } from 'react'
-import { pick } from '../../lib/random'
+import { pickFresh } from '../../lib/session'
 import NewButton from '../NewButton'
 import t from '../tool.module.css'
 import { LETTERS } from './letters'
 
+const draw = () => pickFresh('letter', LETTERS)
+
 export default function LetterTool() {
-  const [letter, setLetter] = useState(() => pick(LETTERS))
+  const [letter, setLetter] = useState(draw)
   return (
     <>
       <div className={t.big}>Finde etwas mit</div>
       <div className={t.huge} style={{ fontWeight: 800 }}>
         {letter}
       </div>
-      <NewButton label="Neue Aufgabe" onNew={() => setLetter(pick(LETTERS))} />
+      <NewButton label="Neue Aufgabe" onNew={() => setLetter(draw())} />
     </>
   )
 }

@@ -27,11 +27,6 @@ async function renderTool(id: ToolId, random = 0) {
   render(<Tool game={GAMES[0]} color="#123456" />)
 }
 
-/** Erste Karte nach shuffle() mit Math.random = 0 (Fisher-Yates). */
-function shuffleFirst<T>(arr: readonly T[]): T {
-  return arr.length > 1 ? arr[1] : arr[0]
-}
-
 afterEach(() => {
   vi.restoreAllMocks()
   vi.useRealTimers()
@@ -173,7 +168,7 @@ describe('einfache Werkzeuge', () => {
 
   it('explain verbirgt die Karte und wechselt zwischen Bild und Wort', async () => {
     await renderTool('explain')
-    const bild = shuffleFirst(EXPLAIN.bild)
+    const bild = EXPLAIN.bild[0]
     expect(screen.queryByText(bild.word)).not.toBeInTheDocument()
     await userEvent.click(
       screen.getByRole('button', { name: '🤫 Nur wer erklärt: hier tippen' }),
@@ -194,9 +189,7 @@ describe('einfache Werkzeuge', () => {
     await userEvent.click(
       screen.getByRole('button', { name: '🤫 Nur wer erklärt: hier tippen' }),
     )
-    expect(
-      screen.getByText(shuffleFirst(EXPLAIN.wort).word),
-    ).toBeInTheDocument()
+    expect(screen.getByText(EXPLAIN.wort[0].word)).toBeInTheDocument()
   })
 
   it('dice: 2 Würfel zeigt Summe im Format a + b = s', async () => {
@@ -237,9 +230,7 @@ describe('einfache Werkzeuge', () => {
   })
   it('animalfacts deckt Hinweise einzeln auf und löst auf', async () => {
     await renderTool('animalfacts')
-    const animal = shuffleFirst(
-      FACT_ANIMALS.filter((a) => a.level === 'leicht'),
-    )
+    const animal = FACT_ANIMALS.find((a) => a.level === 'leicht')!
     expect(await screen.findByText(animal.facts[0])).toBeInTheDocument()
     expect(screen.queryByText(animal.facts[1])).not.toBeInTheDocument()
     expect(screen.getByText('Hinweis 1 von 5')).toBeInTheDocument()
@@ -269,7 +260,7 @@ describe('einfache Werkzeuge', () => {
     expect(profi).toHaveAttribute('aria-pressed', 'true')
     expect(
       screen.getByText(
-        shuffleFirst(FACT_ANIMALS.filter((a) => a.level === 'schwer')).facts[0],
+        FACT_ANIMALS.find((a) => a.level === 'schwer')!.facts[0],
       ),
     ).toBeInTheDocument()
   })

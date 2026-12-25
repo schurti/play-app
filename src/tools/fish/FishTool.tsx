@@ -12,6 +12,7 @@ import f from './fish.module.css'
 import {
   fishSay,
   fishTask,
+  fishKey,
   POND_COLS,
   POND_ROWS,
   SMALL_COLS,
@@ -25,9 +26,11 @@ const NEW_FISH = '🐡'
 /** Mengen-Fischen: zählen, vergleichen, Mengen erkennen und rechnen. */
 export default function FishTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 6,
     make: fishTask,
+    taskKey: fishKey,
   })
   const task = round.task
   const say = fishSay(task)

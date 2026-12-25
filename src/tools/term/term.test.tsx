@@ -6,8 +6,8 @@ import { TERM_DECKS } from './decks'
 
 vi.mock('../../lib/audio', () => ({ tone: vi.fn() }))
 
-/** Erste Karte nach shuffle() mit Math.random = 0 (Fisher-Yates). */
-const first = <T,>(arr: readonly T[]) => (arr.length > 1 ? arr[1] : arr[0])
+/** Mit Math.random = 0 kommt die erste Karte, die noch nicht dran war. */
+const first = <T,>(arr: readonly T[]) => arr[0]
 
 function renderFor(id: string) {
   vi.spyOn(Math, 'random').mockReturnValue(0)
@@ -41,6 +41,44 @@ describe('Begriff-Stapel', () => {
             expect(c.hint, `${id} ${c.word}`).toBeTruthy()
     }
     expect(all.size).toBeGreaterThan(8000)
+  })
+
+  it('Bilder-Raten hat auf jeder Stufe sehr viele Motive', () => {
+    const [leicht, mittel, knifflig] = TERM_DECKS.bilderraten.levels.map(
+      (l) => l.cards,
+    )
+    expect(leicht.length).toBeGreaterThanOrEqual(250)
+    expect(mittel.length).toBeGreaterThanOrEqual(900)
+    expect(knifflig.length).toBeGreaterThanOrEqual(300)
+    // Leicht ist auch für Kinder, die nicht lesen
+    for (const c of leicht) expect(c.emoji, c.word).toBeTruthy()
+    // «Ein Leuchtturm» soll nicht neben «Leuchtturm» stehen
+    const easier = new Set([...leicht, ...mittel].map((c) => c.word))
+    for (const c of knifflig)
+      expect(easier.has(c.word.replace(/^Eine? /, '')), c.word).toBe(false)
+  })
+
+  it('Bilder-Raten: keine Wiederholung über Stufen und Schliessen hinweg', async () => {
+    const game = getGame('bilderraten')!
+    const seen: string[] = []
+    for (let open = 0; open < 4; open++) {
+      const { container, unmount } = render(
+        <TermTool game={game} color="#123456" />,
+      )
+      for (const level of ['Leicht', 'Mittel', 'Leicht', 'Mittel']) {
+        await userEvent.click(screen.getByRole('button', { name: level }))
+        for (let i = 0; i < 5; i++) {
+          await userEvent.click(
+            screen.getByRole('button', { name: /hier tippen/ }),
+          )
+          seen.push(container.querySelector('[class*="big"]')!.textContent!)
+          await userEvent.click(screen.getByRole('button', { name: /Weiter/ }))
+        }
+      }
+      unmount()
+    }
+    expect(seen).toHaveLength(80)
+    expect(new Set(seen).size).toBe(80)
   })
 
   it('Pantomime: verdeckt, aufdecken, Stufe wechseln', async () => {

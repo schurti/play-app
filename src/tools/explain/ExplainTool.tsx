@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Art from '../../components/Art'
 import { tone } from '../../lib/audio'
-import { shuffle } from '../../lib/random'
+import { pickFresh } from '../../lib/session'
 import LevelPicker from '../LevelPicker'
 import t from '../tool.module.css'
 import { EXPLAIN, type ExplainCard, type ExplainLevel } from './cards'
@@ -13,28 +13,24 @@ const LEVELS: readonly (readonly [ExplainLevel, string])[] = [
 
 interface Deck {
   level: ExplainLevel
-  cards: ExplainCard[]
-  pos: number
+  card: ExplainCard
 }
 
 const newDeck = (level: ExplainLevel): Deck => ({
   level,
-  cards: shuffle(EXPLAIN[level]),
-  pos: 0,
+  card: pickFresh('explain', EXPLAIN[level], (c) => c.word),
 })
 
-/** Gemischter Stapel ohne Wiederholung; ist er durch, wird neu gemischt. */
+/** Keine Karte kommt in einer Session zweimal, bis alle dran waren. */
 export default function ExplainTool() {
   const [deck, setDeck] = useState(() => newDeck('bild'))
   const [shown, setShown] = useState(false)
-  const card = deck.cards[deck.pos]
+  const card = deck.card
 
   const next = (ok: boolean) => {
     tone(ok ? 988 : 440, 0.08)
     setShown(false)
-    setDeck((d) =>
-      d.pos + 1 < d.cards.length ? { ...d, pos: d.pos + 1 } : newDeck(d.level),
-    )
+    setDeck(newDeck(deck.level))
   }
 
   return (

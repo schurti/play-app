@@ -21,6 +21,7 @@ import {
 /** Ausparken: Autos schieben, bis das rote hinausfahren kann. */
 export default function ParkTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 4,
     make: parkTask,

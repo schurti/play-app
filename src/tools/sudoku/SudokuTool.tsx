@@ -19,6 +19,7 @@ import {
 /** Mini-Sudoku: jedes Bild in jeder Reihe und Spalte (und jedem Block) einmal. */
 export default function SudokuTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 4,
     make: sudokuTask,
