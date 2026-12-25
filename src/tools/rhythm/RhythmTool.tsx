@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { audioContext, noise, tone } from '../../lib/audio'
 import { useTimers } from '../../hooks/useTimers'
 import { pick } from '../../lib/random'
+import { makeFresh } from '../../lib/session'
 import t from '../tool.module.css'
 
 const SOUNDS = {
@@ -13,7 +14,11 @@ type Beat = keyof typeof SOUNDS
 const SYMBOLS = Object.keys(SOUNDS) as Beat[]
 
 const makePattern = (): Beat[] =>
-  Array.from({ length: 3 + Math.floor(Math.random() * 4) }, () => pick(SYMBOLS))
+  makeFresh('rhythm', () =>
+    Array.from({ length: 3 + Math.floor(Math.random() * 4) }, () =>
+      pick(SYMBOLS),
+    ),
+  )
 
 export default function RhythmTool() {
   const timers = useTimers()

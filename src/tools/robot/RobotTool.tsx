@@ -31,6 +31,7 @@ export const RESET_MS = 1100
 /** Roboter-Weg: erste Schritte im Programmieren mit Pfeilen. */
 export default function RobotTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 5,
     make: robotTask,

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Art from '../../components/Art'
 import { tone } from '../../lib/audio'
-import { shuffle } from '../../lib/random'
+import { pickFresh } from '../../lib/session'
 import LevelPicker from '../LevelPicker'
 import NewButton from '../NewButton'
 import t from '../tool.module.css'
@@ -9,34 +9,36 @@ import type { ToolProps } from '../ToolProps'
 import { TERM_DECKS, type TermDeck } from './decks'
 import type { TermCard } from './parse'
 
-interface Pile {
+interface Draw {
   level: number
-  cards: TermCard[]
-  pos: number
+  card: TermCard
 }
 
-const newPile = (deck: TermDeck, level: number): Pile => ({
+/** «Ein Leuchtturm» und «Leuchtturm» sind dasselbe Motiv. */
+const cardKey = (c: TermCard) => c.word.replace(/^Eine? /, '')
+
+const drawCard = (id: string, deck: TermDeck, level: number): Draw => ({
   level,
-  cards: shuffle(deck.levels[level].cards),
-  pos: 0,
+  card: pickFresh(`term:${id}`, deck.levels[level].cards, cardKey),
 })
 
 /**
- * Schlägt einen Begriff aus dem Stapel des Spiels vor. Gemischt und ohne
- * Wiederholung, bis der Stapel durch ist.
+ * Schlägt einen Begriff aus dem Stapel des Spiels vor. Kein Begriff
+ * kommt in einer Session zweimal, auch nicht auf einer anderen Stufe, bis der
+ * Stapel durch ist.
  */
 export default function TermTool({ game }: ToolProps) {
   const deck = TERM_DECKS[game.id]
   if (!deck) return null
-  return <TermCards key={game.id} deck={deck} />
+  return <TermCards key={game.id} id={game.id} deck={deck} />
 }
 
-function TermCards({ deck }: { deck: TermDeck }) {
-  const [pile, setPile] = useState(() => newPile(deck, 0))
+function TermCards({ id, deck }: { id: string; deck: TermDeck }) {
+  const [draw, setDraw] = useState(() => drawCard(id, deck, 0))
   const [shown, setShown] = useState(!deck.secret)
   const [hint, setHint] = useState(false)
-  const card = pile.cards[pile.pos]
-  const level = deck.levels[pile.level]
+  const card = draw.card
+  const level = deck.levels[draw.level]
 
   const reset = () => {
     setShown(!deck.secret)
@@ -44,11 +46,7 @@ function TermCards({ deck }: { deck: TermDeck }) {
   }
   const next = () => {
     reset()
-    setPile((p) =>
-      p.pos + 1 < p.cards.length
-        ? { ...p, pos: p.pos + 1 }
-        : newPile(deck, p.level),
-    )
+    setDraw(drawCard(id, deck, draw.level))
   }
 
   return (
@@ -56,10 +54,10 @@ function TermCards({ deck }: { deck: TermDeck }) {
       {deck.levels.length > 1 && (
         <LevelPicker
           labels={deck.levels.map((l) => l.label)}
-          active={pile.level}
+          active={draw.level}
           note={level.note}
           onPick={(i) => {
-            setPile(newPile(deck, i))
+            setDraw(drawCard(id, deck, i))
             reset()
           }}
         />

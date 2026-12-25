@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { pick } from '../../lib/random'
+import { pickFresh } from '../../lib/session'
 import NewButton from '../NewButton'
 import type { ToolProps } from '../ToolProps'
 import t from '../tool.module.css'
@@ -7,8 +7,10 @@ import { SHAPES } from './shapes'
 
 const NAMES = Object.keys(SHAPES)
 
+const draw = () => pickFresh('shape', NAMES)
+
 export default function ShapeTool({ color }: ToolProps) {
-  const [name, setName] = useState(() => pick(NAMES))
+  const [name, setName] = useState(draw)
   return (
     <>
       <svg
@@ -21,7 +23,7 @@ export default function ShapeTool({ color }: ToolProps) {
         {SHAPES[name]}
       </svg>
       <div className={t.big}>Finde etwas mit der Form: {name}!</div>
-      <NewButton label="Neue Aufgabe" onNew={() => setName(pick(NAMES))} />
+      <NewButton label="Neue Aufgabe" onNew={() => setName(draw())} />
     </>
   )
 }

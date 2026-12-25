@@ -11,6 +11,7 @@ import { shadowKey, shadowTask, type ShadowTask } from './tasks'
 /** Schatten-Finder: Welcher Schatten gehört zum Bild? */
 export default function ShadowTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 6,
     make: shadowTask,

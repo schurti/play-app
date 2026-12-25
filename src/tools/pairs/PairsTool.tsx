@@ -18,6 +18,7 @@ export const PEEK_MS = 1000
 /** Paare finden: Memory mit Bildern, später mit Zahl und Menge oder „Was gehört zusammen?“. */
 export default function PairsTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 3,
     make: pairsTask,

@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { pick } from '../../lib/random'
+import { pickFresh } from '../../lib/session'
 import NewButton from '../NewButton'
 import t from '../tool.module.css'
 import { STORY } from './story'
 
 const draw = () => ({
-  wer: pick(STORY.wer),
-  wo: pick(STORY.wo),
-  was: pick(STORY.was),
+  wer: pickFresh('story:wer', STORY.wer),
+  wo: pickFresh('story:wo', STORY.wo),
+  was: pickFresh('story:was', STORY.was),
 })
 
 export default function StoryTool() {

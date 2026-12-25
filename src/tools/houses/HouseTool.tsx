@@ -21,6 +21,7 @@ import {
 /** Wer wohnt wo? Tiere nach Hinweisen in die Häuser setzen. */
 export default function HouseTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 4,
     make: houseTask,

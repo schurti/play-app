@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { pick } from '../../lib/random'
+import { pickFresh } from '../../lib/session'
 import NewButton from '../NewButton'
 import t from '../tool.module.css'
 import { YOGA } from './poses'
@@ -8,8 +8,10 @@ import PoseFigure from './PoseFigure'
 import Art from '../../components/Art'
 import s from './yoga.module.css'
 
+const draw = () => pickFresh('yoga', YOGA, (y) => y.name)
+
 export default function YogaTool() {
-  const [y, setPose] = useState(() => pick(YOGA))
+  const [y, setPose] = useState(draw)
   const fig = FIGURES[y.name]
   return (
     <>
@@ -28,7 +30,7 @@ export default function YogaTool() {
       <div className="meta" style={{ marginTop: 6 }}>
         5 Atemzüge halten
       </div>
-      <NewButton label="Neue Figur" onNew={() => setPose(pick(YOGA))} />
+      <NewButton label="Neue Figur" onNew={() => setPose(draw())} />
     </>
   )
 }

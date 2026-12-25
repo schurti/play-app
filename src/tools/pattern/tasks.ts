@@ -266,3 +266,8 @@ export function patternSay(task: PatternTask): string {
   }
   return q
 }
+
+/** Gleiche Aufgabe = dieselbe Kette, egal was zur Auswahl steht */
+export function patternKey(task: PatternTask): string {
+  return task.seq.map((it) => itemKey(it ?? task.answer)).join()
+}

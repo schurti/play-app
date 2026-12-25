@@ -28,6 +28,7 @@ const MAX_BLOCKS = 12
 /** Wippe: schwerer und leichter, Gleichgewicht und erste Gleichungen. */
 export default function ScaleTool({ game }: ToolProps) {
   const round = useRound({
+    id: game.id,
     ages: agesFor(game.minAge),
     length: 6,
     make: scaleTask,

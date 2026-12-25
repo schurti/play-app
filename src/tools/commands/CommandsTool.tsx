@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { speak, tone } from '../../lib/audio'
 import { useTimers } from '../../hooks/useTimers'
-import { pick } from '../../lib/random'
+import { pickFresh } from '../../lib/session'
 import t from '../tool.module.css'
 import { COMMANDS } from './commands'
 
@@ -20,7 +20,7 @@ export default function CommandsTool() {
 
   const next = () => {
     const withCommand = Math.random() < 0.65
-    const text = pick(COMMANDS) + '!'
+    const text = pickFresh('commands', COMMANDS) + '!'
     setCmd({ withCommand, text })
     if (voiceRef.current) speak((withCommand ? 'Kommando: ' : '') + text)
     else tone(withCommand ? 880 : 330, 0.12)

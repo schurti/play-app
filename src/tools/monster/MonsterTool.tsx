@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Art from '../../components/Art'
 import { tone } from '../../lib/audio'
-import { pick } from '../../lib/random'
+import { pickFresh } from '../../lib/session'
 import NewButton from '../NewButton'
 import t from '../tool.module.css'
 import { MONSTER_PARTS, MONSTER_SYLLABLES } from './parts'
@@ -9,11 +9,15 @@ import { MONSTER_PARTS, MONSTER_SYLLABLES } from './parts'
 type Monster = { name: string; parts: Record<string, string> }
 
 const drawName = () =>
-  pick(MONSTER_SYLLABLES.first) + pick(MONSTER_SYLLABLES.second)
+  pickFresh('monster:first', MONSTER_SYLLABLES.first) +
+  pickFresh('monster:second', MONSTER_SYLLABLES.second)
+
+const drawPart = (p: (typeof MONSTER_PARTS)[number]) =>
+  pickFresh(`monster:${p.key}`, p.options)
 
 const drawMonster = (): Monster => ({
   name: drawName(),
-  parts: Object.fromEntries(MONSTER_PARTS.map((p) => [p.key, pick(p.options)])),
+  parts: Object.fromEntries(MONSTER_PARTS.map((p) => [p.key, drawPart(p)])),
 })
 
 export default function MonsterTool() {
@@ -23,9 +27,10 @@ export default function MonsterTool() {
     const part = MONSTER_PARTS.find((p) => p.key === key)
     if (!part) return
     tone(660, 0.06)
+    const value = drawPart(part)
     setMonster((prev) => ({
       ...prev,
-      parts: { ...prev.parts, [key]: pick(part.options) },
+      parts: { ...prev.parts, [key]: value },
     }))
   }
 
